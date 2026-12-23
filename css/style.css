@@ -743,53 +743,52 @@ body:not(.world-page) .world-entry:focus-visible img {
 }
 
 
-/* TD88 HOME — subtle living light rings around the four portal bases */
+/* TD88 HOME — rotating light band around the lower circumference of each podium */
 body:not(.world-page) .world-entry::before {
   content: "";
   position: absolute;
-  z-index: 0;
+  z-index: 2;
   display: block;
-  left: 12%;
-  bottom: 2%;
-  width: 76%;
-  height: 17%;
+  left: 10%;
+  bottom: 4%;
+  width: 80%;
+  height: 12%;
   border: 0;
   border-radius: 50%;
   background: conic-gradient(
     from 0deg,
-    transparent 0deg 238deg,
-    rgba(185, 104, 50, .12) 258deg,
-    rgba(213, 138, 76, .72) 278deg,
-    rgba(255, 207, 151, .98) 286deg,
-    rgba(213, 138, 76, .5) 296deg,
-    transparent 320deg 360deg
+    rgba(255, 177, 94, .08) 0deg 35deg,
+    rgba(255, 177, 94, .18) 70deg,
+    rgba(255, 207, 151, .95) 92deg,
+    rgba(255, 145, 57, .72) 112deg,
+    rgba(185, 104, 50, .12) 145deg 250deg,
+    rgba(255, 177, 94, .08) 285deg 360deg
   );
-  -webkit-mask: radial-gradient(ellipse, transparent 0 53%, #000 58% 66%, transparent 72%);
-  mask: radial-gradient(ellipse, transparent 0 53%, #000 58% 66%, transparent 72%);
-  filter: drop-shadow(0 0 4px rgba(255, 157, 76, .35));
-  opacity: .62;
-  transform: rotateX(62deg);
+  -webkit-mask: radial-gradient(ellipse, transparent 0 57%, #000 61% 73%, transparent 78%);
+  mask: radial-gradient(ellipse, transparent 0 57%, #000 61% 73%, transparent 78%);
+  filter: drop-shadow(0 0 3px rgba(255, 157, 76, .52));
+  opacity: .78;
+  transform: rotate(0deg);
   transform-origin: center;
-  rotate: 0deg;
-  animation: td88-portal-orbit 17s linear infinite;
+  animation: td88-podium-ring-spin 13s linear infinite;
   pointer-events: none;
 }
 
 body:not(.world-page) .world-entry:nth-child(2)::before {
-  animation-duration: 21s;
-  animation-delay: -7s;
+  animation-duration: 16s;
+  animation-delay: -5s;
 }
 body:not(.world-page) .world-entry:nth-child(3)::before {
-  animation-duration: 19s;
-  animation-delay: -12s;
+  animation-duration: 14s;
+  animation-delay: -9s;
 }
 body:not(.world-page) .world-entry:nth-child(4)::before {
-  animation-duration: 23s;
-  animation-delay: -4s;
+  animation-duration: 18s;
+  animation-delay: -3s;
 }
 
-@keyframes td88-portal-orbit {
-  to { rotate: 360deg; }
+@keyframes td88-podium-ring-spin {
+  to { transform: rotate(360deg); }
 }
 
 /* A quiet amber breathing glow keeps the portals alive before hover. */
@@ -816,16 +815,16 @@ body:not(.world-page) .world-entry:focus-visible::after {
 }
 body:not(.world-page) .world-entry:hover::before,
 body:not(.world-page) .world-entry:focus-visible::before {
-  opacity: .95;
-  filter: drop-shadow(0 0 7px rgba(255, 177, 94, .72));
+  opacity: 1;
+  filter: drop-shadow(0 0 6px rgba(255, 177, 94, .82));
 }
 
 @media (max-width: 800px) {
   body:not(.world-page) .world-entry::before {
-    left: 14%;
-    width: 72%;
-    height: 15%;
-    bottom: 2%;
+    left: 12%;
+    width: 76%;
+    height: 11%;
+    bottom: 4%;
   }
 }
 
@@ -834,6 +833,6 @@ body:not(.world-page) .world-entry:focus-visible::before {
   body:not(.world-page) .world-entry::after {
     animation: none !important;
   }
-  body:not(.world-page) .world-entry::before { opacity: .48; }
+  body:not(.world-page) .world-entry::before { opacity: .58; }
   body:not(.world-page) .world-entry::after { opacity: .2; }
 }
