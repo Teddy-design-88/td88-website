@@ -760,7 +760,7 @@ body:not(.world-page) .hero::after {
   border-radius: 50%;
   background: radial-gradient(circle, #fff4d8 0 12%, #ffd08b 22%, #ff9a42 48%, rgba(255,132,42,.35) 70%, transparent 76%);
   box-shadow: 0 0 7px 3px rgba(255,190,115,.95), 0 0 19px 8px rgba(255,125,43,.62), 0 0 38px 14px rgba(255,95,24,.25);
-  offset-path: ellipse(46% 15.5% at 50% 84%);
+  offset-path: ellipse(48.5% 16.5% at 50% 84%);
   offset-distance: 0%;
   offset-rotate: 0deg;
   animation: td88-floor-light-lap 24s linear infinite;
@@ -774,7 +774,7 @@ body:not(.world-page) .world-entries { z-index: 3; }
   body:not(.world-page) .hero::after {
     width: 11px;
     height: 11px;
-    offset-path: ellipse(46% 12.5% at 50% 84%);
+    offset-path: ellipse(48% 13.5% at 50% 84%);
     opacity: .8;
   }
 }
