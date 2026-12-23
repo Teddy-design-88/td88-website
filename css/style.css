@@ -538,3 +538,76 @@ body:not(.world-page) .footer-brand { color: #e6a56c; font-size: 1.05rem; }
   body:not(.world-page) .entry-description { font-size: .56rem; }
   body:not(.world-page) .site-footer { letter-spacing: .08em; }
 }
+
+
+/* TD88 HOME — replace text cards with the four supplied transparent portal renders */
+body:not(.world-page) .world-entries {
+  position: absolute;
+  z-index: 3;
+  right: clamp(.5rem, 2.5vw, 2.5rem);
+  bottom: clamp(2.2rem, 4.5vh, 4rem);
+  left: clamp(.5rem, 2.5vw, 2.5rem);
+  display: grid;
+  width: auto;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: end;
+  gap: 0;
+}
+body:not(.world-page) .world-entry {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: visible;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  transition: transform .35s ease, filter .35s ease;
+}
+body:not(.world-page) .world-entry::before { display: none; }
+body:not(.world-page) .world-entry img {
+  display: block;
+  width: 100%;
+  max-width: 430px;
+  max-height: 57vh;
+  height: auto;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 10px 18px rgba(0,0,0,.42));
+  transition: filter .35s ease, transform .35s ease;
+}
+body:not(.world-page) .world-entry:hover {
+  transform: translateY(-10px) scale(1.025);
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+body:not(.world-page) .world-entry:hover img {
+  filter: drop-shadow(0 0 16px rgba(255,154,61,.55)) drop-shadow(0 12px 20px rgba(0,0,0,.5));
+}
+body:not(.world-page) .hero-brand {
+  top: clamp(5.3rem, 10.5vh, 7rem);
+  width: min(24vw, 320px);
+}
+body:not(.world-page) .hero .hero-brand .hero-main-logo { max-height: 19vh; }
+@media (max-width: 800px) {
+  body:not(.world-page) .world-entries {
+    right: .5rem;
+    bottom: 2.8rem;
+    left: .5rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 0;
+  }
+  body:not(.world-page) .world-entry img { max-height: 39vh; width: min(100%, 340px); }
+  body:not(.world-page) .hero-brand { top: 5rem; width: min(34vw, 230px); }
+}
+@media (max-width: 480px) {
+  body:not(.world-page) .world-entries { bottom: 2.3rem; }
+  body:not(.world-page) .world-entry img { max-height: 35vh; }
+  body:not(.world-page) .hero-brand { top: 4.8rem; width: min(40vw, 190px); }
+}
