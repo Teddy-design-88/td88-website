@@ -679,3 +679,14 @@ body:not(.world-page) .world-entry:hover img {
     bottom: clamp(4.5rem, 8vh, 5.2rem);
   }
 }
+
+
+/* TD88 HOME — tighten the portal group and lift it into the center of the lit stage */
+@media (min-width: 801px) {
+  body:not(.world-page) .world-entries {
+    right: clamp(5rem, 9.5vw, 10rem);
+    left: clamp(5rem, 9.5vw, 10rem);
+    bottom: clamp(6rem, 11vh, 7.2rem);
+    gap: clamp(.1rem, .45vw, .55rem);
+  }
+}
