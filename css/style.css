@@ -295,3 +295,83 @@ button { font: inherit; }
  .hero .hero-brand,.hero .hero-brand .hero-main-logo { width:88vw; max-width:520px; }
  .hero .hero-brand .hero-main-logo { max-height:210px; }
 }
+
+
+/* HOME PAGE: fixed one-screen layout, no page scroll */
+html { height:100%; overflow:hidden; }
+body:not(.world-page) {
+  height:100svh;
+  min-height:0;
+  overflow:hidden;
+  overscroll-behavior:none;
+}
+body:not(.world-page) #home,
+body:not(.world-page) .hero {
+  height:100svh;
+  min-height:0;
+  max-height:100svh;
+}
+body:not(.world-page) .hero {
+  padding:clamp(5.2rem,10vh,7.2rem) clamp(1rem,5vw,5rem) clamp(3.2rem,6vh,4.5rem);
+  justify-content:center;
+  gap:clamp(.35rem,1.3vh,1rem);
+}
+body:not(.world-page) .hero-intro { flex:0 0 auto; }
+body:not(.world-page) .hero h1 {
+  margin:clamp(.35rem,1vh,.8rem) 0 .25rem;
+  font-size:clamp(2.2rem,6.2vw,5.6rem);
+}
+body:not(.world-page) .hero-copy { margin:.3rem 0; font-size:clamp(.7rem,1.2vw,.9rem); }
+body:not(.world-page) .hero-brand {
+  flex:0 0 auto;
+  width:min(58vw,600px);
+  margin:clamp(.25rem,1vh,.8rem) 0 clamp(.35rem,1vh,.8rem);
+}
+body:not(.world-page) .hero .hero-brand .hero-main-logo {
+  width:100%;
+  max-height:clamp(100px,22vh,230px);
+}
+body:not(.world-page) .world-entries {
+  flex:0 0 auto;
+  width:min(100%,1050px);
+  gap:clamp(.45rem,1vw,.9rem);
+}
+body:not(.world-page) .world-entry {
+  min-height:clamp(112px,17vh,165px);
+  padding:clamp(.7rem,1.3vw,1.15rem);
+}
+body:not(.world-page) .entry-symbol { margin:.3rem 0 .55rem; font-size:clamp(1.25rem,2.2vw,1.8rem); }
+body:not(.world-page) .entry-title { font-size:clamp(.82rem,1.3vw,1.1rem); }
+body:not(.world-page) .entry-description { font-size:clamp(.55rem,.8vw,.68rem); }
+body:not(.world-page) .site-footer {
+  position:fixed;
+  z-index:6;
+  right:0; bottom:0; left:0;
+  padding:.45rem clamp(1rem,5vw,5rem);
+  border:0;
+  background:linear-gradient(0deg,rgba(17,16,15,.9),rgba(17,16,15,0));
+  font-size:.48rem;
+}
+@media (max-width:800px) {
+  body:not(.world-page) .hero { padding-top:5.5rem; padding-bottom:3rem; }
+  body:not(.world-page) .world-entries { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  body:not(.world-page) .world-entry { min-height:clamp(105px,17vh,145px); }
+  body:not(.world-page) .hero-brand { width:min(72vw,500px); }
+  body:not(.world-page) .hero .hero-brand .hero-main-logo { max-height:18vh; }
+}
+@media (max-width:480px) {
+  body:not(.world-page) .hero { padding:5rem .85rem 2.8rem; gap:.3rem; }
+  body:not(.world-page) .hero h1 { font-size:clamp(2rem,10vw,3rem); }
+  body:not(.world-page) .hero-brand { width:min(76vw,390px); }
+  body:not(.world-page) .hero .hero-brand .hero-main-logo { max-height:15vh; }
+  body:not(.world-page) .world-entries { gap:.5rem; }
+  body:not(.world-page) .world-entry { min-height:clamp(100px,16vh,130px); padding:.7rem; }
+  body:not(.world-page) .entry-description { max-width:9rem; }
+}
+@media (max-height:700px) {
+  body:not(.world-page) .hero { padding-top:4.7rem; padding-bottom:2.5rem; gap:.2rem; }
+  body:not(.world-page) .hero h1 { font-size:clamp(2rem,5.5vw,4.2rem); }
+  body:not(.world-page) .hero .hero-brand .hero-main-logo { max-height:15vh; }
+  body:not(.world-page) .world-entry { min-height:105px; }
+  body:not(.world-page) .site-footer { display:none; }
+}
