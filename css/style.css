@@ -690,3 +690,54 @@ body:not(.world-page) .world-entry:hover img {
     gap: clamp(.1rem, .45vw, .55rem);
   }
 }
+
+
+/* TD88 HOME — richer amber light spill when a portal is active */
+body:not(.world-page) .world-entry {
+  position: relative;
+  isolation: isolate;
+}
+body:not(.world-page) .world-entry::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 8%;
+  right: 8%;
+  bottom: 1%;
+  height: 34%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center,
+    rgba(255, 166, 72, .62) 0%,
+    rgba(255, 119, 35, .34) 38%,
+    rgba(255, 91, 20, .14) 62%,
+    rgba(255, 91, 20, 0) 78%);
+  filter: blur(17px);
+  opacity: 0;
+  transform: scale(.82);
+  transition: opacity .32s ease, transform .42s ease, filter .32s ease;
+  pointer-events: none;
+}
+body:not(.world-page) .world-entry img {
+  position: relative;
+  z-index: 1;
+}
+body:not(.world-page) .world-entry:hover::after,
+body:not(.world-page) .world-entry:focus-visible::after {
+  opacity: 1;
+  transform: scale(1.12);
+  filter: blur(21px);
+}
+body:not(.world-page) .world-entry:hover img,
+body:not(.world-page) .world-entry:focus-visible img {
+  filter:
+    drop-shadow(0 0 9px rgba(255, 188, 105, .95))
+    drop-shadow(0 0 25px rgba(255, 125, 38, .82))
+    drop-shadow(0 0 43px rgba(255, 91, 20, .42))
+    drop-shadow(0 12px 18px rgba(0,0,0,.46));
+}
+@media (prefers-reduced-motion: reduce) {
+  body:not(.world-page) .world-entry::after,
+  body:not(.world-page) .world-entry img {
+    transition: none;
+  }
+}
