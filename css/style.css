@@ -743,96 +743,62 @@ body:not(.world-page) .world-entry:focus-visible img {
 }
 
 
-/* TD88 HOME — rotating light band around the lower circumference of each podium */
-body:not(.world-page) .world-entry::before {
+
+
+/* TD88 HOME — one moving amber light follows the large floor platform ring */
+body:not(.world-page) .hero {
+  position: relative;
+  isolation: isolate;
+}
+body:not(.world-page) .hero::after {
   content: "";
+  display: block;
   position: absolute;
   z-index: 2;
-  display: block;
-  left: 10%;
-  bottom: 4%;
-  width: 80%;
-  height: 12%;
+  left: 3.5%;
+  top: 65%;
+  width: 93%;
+  height: 26%;
   border: 0;
   border-radius: 50%;
   background: conic-gradient(
     from 0deg,
-    rgba(255, 177, 94, .08) 0deg 35deg,
-    rgba(255, 177, 94, .18) 70deg,
-    rgba(255, 207, 151, .95) 92deg,
-    rgba(255, 145, 57, .72) 112deg,
-    rgba(185, 104, 50, .12) 145deg 250deg,
-    rgba(255, 177, 94, .08) 285deg 360deg
+    transparent 0deg 338deg,
+    rgba(255, 164, 79, .08) 342deg,
+    rgba(255, 190, 119, .55) 347deg,
+    rgba(255, 226, 177, 1) 350deg,
+    rgba(255, 144, 54, .82) 353deg,
+    rgba(255, 164, 79, .12) 357deg,
+    transparent 360deg
   );
-  -webkit-mask: radial-gradient(ellipse, transparent 0 57%, #000 61% 73%, transparent 78%);
-  mask: radial-gradient(ellipse, transparent 0 57%, #000 61% 73%, transparent 78%);
-  filter: drop-shadow(0 0 3px rgba(255, 157, 76, .52));
-  opacity: .78;
-  transform: rotate(0deg);
+  -webkit-mask: radial-gradient(ellipse, transparent 0 94%, #000 95.5% 98%, transparent 99.5%);
+  mask: radial-gradient(ellipse, transparent 0 94%, #000 95.5% 98%, transparent 99.5%);
+  filter: drop-shadow(0 0 5px rgba(255, 154, 65, .75)) drop-shadow(0 0 13px rgba(255, 111, 35, .38));
+  opacity: .9;
   transform-origin: center;
-  animation: td88-podium-ring-spin 13s linear infinite;
+  animation: td88-floor-light-lap 24s linear infinite;
   pointer-events: none;
 }
-
-body:not(.world-page) .world-entry:nth-child(2)::before {
-  animation-duration: 16s;
-  animation-delay: -5s;
-}
-body:not(.world-page) .world-entry:nth-child(3)::before {
-  animation-duration: 14s;
-  animation-delay: -9s;
-}
-body:not(.world-page) .world-entry:nth-child(4)::before {
-  animation-duration: 18s;
-  animation-delay: -3s;
-}
-
-@keyframes td88-podium-ring-spin {
+@keyframes td88-floor-light-lap {
   to { transform: rotate(360deg); }
 }
 
-/* A quiet amber breathing glow keeps the portals alive before hover. */
-body:not(.world-page) .world-entry::after {
-  opacity: .2;
-  transform: scale(.9);
-  animation: td88-portal-breathe 5.8s ease-in-out infinite;
+/* The light travels behind the podium artwork and does not interfere with hover. */
+body:not(.world-page) .world-entries {
+  z-index: 3;
 }
-body:not(.world-page) .world-entry:nth-child(2)::after { animation-delay: -1.4s; }
-body:not(.world-page) .world-entry:nth-child(3)::after { animation-delay: -3.1s; }
-body:not(.world-page) .world-entry:nth-child(4)::after { animation-delay: -4.4s; }
-
-@keyframes td88-portal-breathe {
-  0%, 100% { opacity: .13; transform: scale(.88); }
-  50% { opacity: .32; transform: scale(1.04); }
-}
-
-/* Keep the existing stronger hover/focus response on top of the idle animation. */
-body:not(.world-page) .world-entry:hover::after,
-body:not(.world-page) .world-entry:focus-visible::after {
-  opacity: 1;
-  transform: scale(1.12);
-  animation: none;
-}
-body:not(.world-page) .world-entry:hover::before,
-body:not(.world-page) .world-entry:focus-visible::before {
-  opacity: 1;
-  filter: drop-shadow(0 0 6px rgba(255, 177, 94, .82));
-}
-
 @media (max-width: 800px) {
-  body:not(.world-page) .world-entry::before {
-    left: 12%;
-    width: 76%;
-    height: 11%;
-    bottom: 4%;
+  body:not(.world-page) .hero::after {
+    left: 1%;
+    top: 66%;
+    width: 98%;
+    height: 23%;
+    opacity: .65;
   }
 }
-
 @media (prefers-reduced-motion: reduce) {
-  body:not(.world-page) .world-entry::before,
-  body:not(.world-page) .world-entry::after {
+  body:not(.world-page) .hero::after {
     animation: none !important;
+    opacity: .45;
   }
-  body:not(.world-page) .world-entry::before { opacity: .58; }
-  body:not(.world-page) .world-entry::after { opacity: .2; }
 }
