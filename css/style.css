@@ -257,3 +257,16 @@ button { font: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
+
+
+/* Standalone creative-world pages */
+.world-page { min-height: 100vh; background: radial-gradient(ellipse at 70% 38%, rgba(166,91,43,.18), transparent 38%), linear-gradient(120deg,#17120f,#100f0e 72%); }
+.world-page .site-header { position: absolute; }
+.world-page-main { min-height: calc(100svh - 78px); padding: 8rem clamp(1.25rem,7vw,7rem) 4rem; display: flex; flex-direction: column; }
+.back-link { align-self: flex-start; color: var(--muted); font-size: .62rem; letter-spacing: .16em; transition: color .2s ease; }
+.back-link:hover { color: var(--cognac-light); }
+.world-page-hero { flex: 1; display: flex; flex-direction: column; justify-content: center; max-width: 1000px; margin: 0 auto; width: 100%; padding: 5rem 0; }
+.world-page-hero h1 { margin: .8rem 0 1rem; font: 500 clamp(3.2rem,10vw,8rem)/.95 "Playfair Display",serif; letter-spacing: -.055em; }
+.world-page-lead { max-width: 42rem; color: var(--ivory); font: 500 clamp(1.2rem,2.5vw,2rem)/1.35 "Playfair Display",serif; }
+.world-page-sub { margin-top: .8rem; color: var(--muted); font-size: .85rem; }
+.world-page-status { margin-top: 4rem; color: var(--cognac-light); font-size: .58rem; letter-spacing: .22em; }
