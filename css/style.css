@@ -741,3 +741,99 @@ body:not(.world-page) .world-entry:focus-visible img {
     transition: none;
   }
 }
+
+
+/* TD88 HOME — subtle living light rings around the four portal bases */
+body:not(.world-page) .world-entry::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  display: block;
+  left: 12%;
+  bottom: 2%;
+  width: 76%;
+  height: 17%;
+  border: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 238deg,
+    rgba(185, 104, 50, .12) 258deg,
+    rgba(213, 138, 76, .72) 278deg,
+    rgba(255, 207, 151, .98) 286deg,
+    rgba(213, 138, 76, .5) 296deg,
+    transparent 320deg 360deg
+  );
+  -webkit-mask: radial-gradient(ellipse, transparent 0 53%, #000 58% 66%, transparent 72%);
+  mask: radial-gradient(ellipse, transparent 0 53%, #000 58% 66%, transparent 72%);
+  filter: drop-shadow(0 0 4px rgba(255, 157, 76, .35));
+  opacity: .62;
+  transform: rotateX(62deg);
+  transform-origin: center;
+  rotate: 0deg;
+  animation: td88-portal-orbit 17s linear infinite;
+  pointer-events: none;
+}
+
+body:not(.world-page) .world-entry:nth-child(2)::before {
+  animation-duration: 21s;
+  animation-delay: -7s;
+}
+body:not(.world-page) .world-entry:nth-child(3)::before {
+  animation-duration: 19s;
+  animation-delay: -12s;
+}
+body:not(.world-page) .world-entry:nth-child(4)::before {
+  animation-duration: 23s;
+  animation-delay: -4s;
+}
+
+@keyframes td88-portal-orbit {
+  to { rotate: 360deg; }
+}
+
+/* A quiet amber breathing glow keeps the portals alive before hover. */
+body:not(.world-page) .world-entry::after {
+  opacity: .2;
+  transform: scale(.9);
+  animation: td88-portal-breathe 5.8s ease-in-out infinite;
+}
+body:not(.world-page) .world-entry:nth-child(2)::after { animation-delay: -1.4s; }
+body:not(.world-page) .world-entry:nth-child(3)::after { animation-delay: -3.1s; }
+body:not(.world-page) .world-entry:nth-child(4)::after { animation-delay: -4.4s; }
+
+@keyframes td88-portal-breathe {
+  0%, 100% { opacity: .13; transform: scale(.88); }
+  50% { opacity: .32; transform: scale(1.04); }
+}
+
+/* Keep the existing stronger hover/focus response on top of the idle animation. */
+body:not(.world-page) .world-entry:hover::after,
+body:not(.world-page) .world-entry:focus-visible::after {
+  opacity: 1;
+  transform: scale(1.12);
+  animation: none;
+}
+body:not(.world-page) .world-entry:hover::before,
+body:not(.world-page) .world-entry:focus-visible::before {
+  opacity: .95;
+  filter: drop-shadow(0 0 7px rgba(255, 177, 94, .72));
+}
+
+@media (max-width: 800px) {
+  body:not(.world-page) .world-entry::before {
+    left: 14%;
+    width: 72%;
+    height: 15%;
+    bottom: 2%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body:not(.world-page) .world-entry::before,
+  body:not(.world-page) .world-entry::after {
+    animation: none !important;
+  }
+  body:not(.world-page) .world-entry::before { opacity: .48; }
+  body:not(.world-page) .world-entry::after { opacity: .2; }
+}
