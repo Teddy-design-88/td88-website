@@ -375,3 +375,26 @@ body:not(.world-page) .site-footer {
   body:not(.world-page) .world-entry { min-height:105px; }
   body:not(.world-page) .site-footer { display:none; }
 }
+
+
+/* TD88 HOME — clean cinematic studio background */
+body:not(.world-page) .hero {
+  padding: 0;
+  background: #100b09 url("../assets/main_bg.png") center center / cover no-repeat;
+}
+body:not(.world-page) .hero::before,
+body:not(.world-page) .hero::after,
+body:not(.world-page) .hero .hero-atmosphere {
+  display: none;
+}
+body:not(.world-page) .hero-intro,
+body:not(.world-page) .hero-brand,
+body:not(.world-page) .world-entries,
+body:not(.world-page) .site-footer {
+  display: none;
+}
+@media (max-width: 700px) {
+  body:not(.world-page) .hero {
+    background-position: center center;
+  }
+}
