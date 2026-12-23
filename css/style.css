@@ -283,3 +283,15 @@ button { font: inherit; }
   .hero-brand { width: min(88vw, 520px); margin: 1.2rem 0 1.8rem; }
   .hero-main-logo { max-height: 210px; }
 }
+
+
+/* Logo sizing hardening */
+.site-header .brand { display:flex; flex:0 0 auto; width:140px; max-width:140px; align-items:center; }
+.site-header .brand .brand-logo { display:block; width:140px; max-width:140px; height:auto; max-height:58px; object-fit:contain; }
+.hero .hero-brand { display:flex; width:min(76vw,680px); max-width:100%; align-items:center; justify-content:center; margin:1.4rem 0 2.4rem; }
+.hero .hero-brand .hero-main-logo { display:block; width:min(76vw,680px); max-width:100%; height:auto; max-height:300px; object-fit:contain; }
+@media (max-width:600px) {
+ .site-header .brand,.site-header .brand .brand-logo { width:108px; max-width:108px; }
+ .hero .hero-brand,.hero .hero-brand .hero-main-logo { width:88vw; max-width:520px; }
+ .hero .hero-brand .hero-main-logo { max-height:210px; }
+}
