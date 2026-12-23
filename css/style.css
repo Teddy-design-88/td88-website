@@ -745,60 +745,43 @@ body:not(.world-page) .world-entry:focus-visible img {
 
 
 
-/* TD88 HOME — one moving amber light follows the large floor platform ring */
-body:not(.world-page) .hero {
-  position: relative;
-  isolation: isolate;
-}
+
+/* TD88 HOME — visible moving amber marker travelling around the floor platform */
 body:not(.world-page) .hero::after {
   content: "";
   display: block;
   position: absolute;
   z-index: 2;
-  left: 3.5%;
-  top: 65%;
-  width: 93%;
-  height: 26%;
+  left: 0;
+  top: 0;
+  width: 15px;
+  height: 15px;
   border: 0;
   border-radius: 50%;
-  background: conic-gradient(
-    from 0deg,
-    transparent 0deg 338deg,
-    rgba(255, 164, 79, .08) 342deg,
-    rgba(255, 190, 119, .55) 347deg,
-    rgba(255, 226, 177, 1) 350deg,
-    rgba(255, 144, 54, .82) 353deg,
-    rgba(255, 164, 79, .12) 357deg,
-    transparent 360deg
-  );
-  -webkit-mask: radial-gradient(ellipse, transparent 0 94%, #000 95.5% 98%, transparent 99.5%);
-  mask: radial-gradient(ellipse, transparent 0 94%, #000 95.5% 98%, transparent 99.5%);
-  filter: drop-shadow(0 0 5px rgba(255, 154, 65, .75)) drop-shadow(0 0 13px rgba(255, 111, 35, .38));
-  opacity: .9;
-  transform-origin: center;
+  background: radial-gradient(circle, #fff4d8 0 12%, #ffd08b 22%, #ff9a42 48%, rgba(255,132,42,.35) 70%, transparent 76%);
+  box-shadow: 0 0 7px 3px rgba(255,190,115,.95), 0 0 19px 8px rgba(255,125,43,.62), 0 0 38px 14px rgba(255,95,24,.25);
+  offset-path: ellipse(46% 13.5% at 50% 80%);
+  offset-distance: 0%;
+  offset-rotate: 0deg;
   animation: td88-floor-light-lap 24s linear infinite;
   pointer-events: none;
 }
 @keyframes td88-floor-light-lap {
-  to { transform: rotate(360deg); }
+  to { offset-distance: 100%; }
 }
-
-/* The light travels behind the podium artwork and does not interfere with hover. */
-body:not(.world-page) .world-entries {
-  z-index: 3;
-}
+body:not(.world-page) .world-entries { z-index: 3; }
 @media (max-width: 800px) {
   body:not(.world-page) .hero::after {
-    left: 1%;
-    top: 66%;
-    width: 98%;
-    height: 23%;
-    opacity: .65;
+    width: 11px;
+    height: 11px;
+    offset-path: ellipse(46% 11% at 50% 80%);
+    opacity: .8;
   }
 }
 @media (prefers-reduced-motion: reduce) {
   body:not(.world-page) .hero::after {
     animation: none !important;
-    opacity: .45;
+    offset-distance: 12%;
+    opacity: .9;
   }
 }
