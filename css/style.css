@@ -270,3 +270,16 @@ button { font: inherit; }
 .world-page-lead { max-width: 42rem; color: var(--ivory); font: 500 clamp(1.2rem,2.5vw,2rem)/1.35 "Playfair Display",serif; }
 .world-page-sub { margin-top: .8rem; color: var(--muted); font-size: .85rem; }
 .world-page-status { margin-top: 4rem; color: var(--cognac-light); font-size: .58rem; letter-spacing: .22em; }
+
+
+/* Official TD88 brand assets */
+.brand { display: flex; align-items: center; width: clamp(112px, 11vw, 154px); }
+.brand-logo { display: block; width: 100%; height: auto; max-height: 58px; object-fit: contain; object-position: left center; }
+.hero-brand { width: min( min(76vw, 680px), 100% ); margin: 1.4rem 0 2.4rem; }
+.hero-main-logo { display: block; width: 100%; height: auto; max-height: 300px; object-fit: contain; filter: drop-shadow(0 12px 32px rgba(185,104,50,.18)); }
+@media (max-width: 600px) {
+  .brand { width: 108px; }
+  .brand-logo { max-height: 46px; }
+  .hero-brand { width: min(88vw, 520px); margin: 1.2rem 0 1.8rem; }
+  .hero-main-logo { max-height: 210px; }
+}
