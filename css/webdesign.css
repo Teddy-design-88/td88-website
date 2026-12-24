@@ -1074,3 +1074,19 @@ body.webdesign-experience-page {
 .wd-footer .footer-email:focus-visible {
   color:#e2a16a;
 }
+
+.wd-contact-email {
+  margin:1.1rem auto 0 !important;
+  color:var(--wd-muted);
+  font-size:.82rem;
+}
+.wd-contact-email a {
+  color:#e2a16a;
+  text-decoration:none;
+  border-bottom:1px solid rgba(226,161,106,.45);
+}
+.wd-contact-email a:hover,
+.wd-contact-email a:focus-visible {
+  color:#f0c49a;
+  border-bottom-color:currentColor;
+}
