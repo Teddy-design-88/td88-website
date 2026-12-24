@@ -526,3 +526,109 @@ body.webdesign-experience-page {
 @media(prefers-reduced-motion:reduce) {
   html:has(body.webdesign-experience-page) { scroll-behavior:auto; }
 }
+
+
+/* INTRO refinement: calmer typography and a wider monitor stage */
+.webdesign-intro-page .wd-hero {
+  grid-template-columns:minmax(270px,.68fr) minmax(0,1.32fr);
+  column-gap:clamp(1.5rem,3vw,3.5rem);
+  padding-left:clamp(1.25rem,4vw,4rem);
+  padding-right:clamp(1.25rem,4vw,4rem);
+}
+.webdesign-intro-page .wd-hero-copy {
+  max-width:500px;
+  padding:clamp(1.1rem,1.8vw,1.65rem);
+}
+.webdesign-intro-page .wd-hero h1 {
+  font-size:clamp(2.7rem,4.2vw,4.35rem);
+  line-height:.99;
+  letter-spacing:-.06em;
+  margin:.8rem 0 .85rem;
+}
+.webdesign-intro-page .wd-lead {
+  max-width:31rem;
+  font-size:clamp(.94rem,1.05vw,1.08rem);
+  line-height:1.55;
+}
+.webdesign-intro-page .wd-sublead {
+  max-width:30rem;
+  margin-top:.7rem;
+  font-size:clamp(.78rem,.86vw,.88rem);
+  line-height:1.65;
+}
+.webdesign-intro-page .wd-actions { margin-top:1.2rem; gap:.65rem; }
+.webdesign-intro-page .wd-button { min-height:43px; padding:.7rem 1rem; font-size:.69rem; }
+.webdesign-intro-page .wd-workstation { width:100%; max-width:none; }
+.webdesign-intro-page .wd-monitors { gap:clamp(9px,1.2vw,18px); }
+.webdesign-intro-page .wd-monitor { padding:8px 8px 11px; }
+.webdesign-intro-page .wd-monitor-base { height:29px; }
+.webdesign-intro-page .wd-monitor-foot { height:6px; }
+.webdesign-intro-page .monitor-caption { font-size:clamp(6px,.58vw,9px); }
+
+/* Compact, balanced composition for tablet and narrow laptop viewports */
+@media(max-width:1100px) {
+  .webdesign-intro-page .wd-hero {
+    justify-content:center;
+    gap:clamp(1rem,2.4vh,1.6rem);
+    padding:5.7rem clamp(1.1rem,4vw,2.5rem) 4.2rem;
+  }
+  .webdesign-intro-page .wd-hero-copy {
+    width:min(100%,680px);
+    max-width:680px;
+    padding:1.1rem 1.35rem;
+  }
+  .webdesign-intro-page .wd-hero h1 {
+    font-size:clamp(2.45rem,6.2vw,3.65rem);
+    line-height:.96;
+    margin:.55rem 0 .65rem;
+  }
+  .webdesign-intro-page .wd-eyebrow { font-size:.57rem; }
+  .webdesign-intro-page .wd-lead { max-width:38rem; font-size:clamp(.88rem,1.8vw,1rem); }
+  .webdesign-intro-page .wd-sublead { max-width:38rem; margin-top:.45rem; font-size:clamp(.72rem,1.45vw,.82rem); line-height:1.5; }
+  .webdesign-intro-page .wd-actions { margin-top:.85rem; }
+  .webdesign-intro-page .wd-note { display:none; }
+  .webdesign-intro-page .wd-workstation { width:min(100%,920px); }
+  .webdesign-intro-page .wd-monitors { gap:10px; }
+  .webdesign-intro-page .wd-monitor { padding:6px 6px 8px; }
+  .webdesign-intro-page .wd-monitor-base { height:20px; }
+  .webdesign-intro-page .monitor-caption { margin-top:5px; }
+}
+@media(max-width:700px) {
+  .webdesign-intro-page .wd-hero {
+    justify-content:center;
+    gap:.9rem;
+    padding:5.1rem .85rem 3.65rem;
+  }
+  .webdesign-intro-page .wd-hero-copy {
+    width:100%;
+    padding:.9rem 1rem;
+    border-radius:3px;
+  }
+  .webdesign-intro-page .wd-hero h1 {
+    font-size:clamp(2.15rem,7.2vw,2.85rem);
+    line-height:.98;
+    letter-spacing:-.055em;
+    margin:.45rem 0 .55rem;
+  }
+  .webdesign-intro-page .wd-lead { font-size:.84rem; line-height:1.45; }
+  .webdesign-intro-page .wd-sublead { font-size:.7rem; line-height:1.45; margin-top:.35rem; }
+  .webdesign-intro-page .wd-actions { margin-top:.7rem; gap:.5rem; }
+  .webdesign-intro-page .wd-button { min-height:37px; padding:.58rem .78rem; font-size:.59rem; }
+  .webdesign-intro-page .wd-workstation { width:100%; }
+  .webdesign-intro-page .wd-monitors { gap:5px; }
+  .webdesign-intro-page .wd-monitor { padding:4px 4px 6px; }
+  .webdesign-intro-page .wd-screen { aspect-ratio:16/10; }
+  .webdesign-intro-page .wd-monitor-base { height:13px; }
+  .webdesign-intro-page .wd-monitor-foot { height:3px; }
+  .webdesign-intro-page .monitor-caption { font-size:4.5px; letter-spacing:.03em; margin-top:4px; }
+  .webdesign-intro-page .wd-workstation-caption { margin-top:.5rem; font-size:.4rem; }
+  .wd-intro-footer { min-height:40px; }
+}
+@media(max-height:700px) {
+  .webdesign-intro-page .wd-hero { gap:.7rem; padding-top:4.7rem; padding-bottom:3.3rem; }
+  .webdesign-intro-page .wd-hero-copy { padding:.75rem 1rem; }
+  .webdesign-intro-page .wd-hero h1 { font-size:clamp(2.1rem,4.4vw,3.5rem); margin:.35rem 0 .45rem; }
+  .webdesign-intro-page .wd-sublead { margin-top:.35rem; }
+  .webdesign-intro-page .wd-actions { margin-top:.6rem; }
+  .webdesign-intro-page .wd-monitor-base { height:15px; }
+}
