@@ -858,3 +858,84 @@ body.webdesign-experience-page {
     transform-origin:left center;
   }
 }
+
+
+/* Correct inward-facing monitor angles: left/right top edges converge toward center */
+@media(min-width:1101px) {
+  .webdesign-intro-page .wd-monitor:first-child { transform:rotateY(13deg); }
+  .webdesign-intro-page .wd-monitor:last-child { transform:rotateY(-13deg); }
+}
+@media(min-width:701px) and (max-width:1100px) {
+  .webdesign-intro-page .wd-monitor:first-child { transform:rotateY(9deg); }
+  .webdesign-intro-page .wd-monitor:last-child { transform:rotateY(-9deg); }
+}
+
+/* Extend each stand to the desk surface */
+.webdesign-intro-page .wd-monitor::after {
+  top:calc(100% - 18px);
+  height:clamp(86px,9vh,112px);
+}
+.webdesign-intro-page .wd-monitor::before {
+  top:calc(100% + clamp(78px,8.1vh,98px));
+  height:clamp(8px,.9vh,11px);
+  width:clamp(82px,8.4vw,126px);
+}
+.webdesign-intro-page .wd-monitors { padding-bottom:clamp(92px,9.5vh,116px); }
+
+/* Keyboard and mouse sit visibly on the wooden desktop */
+.webdesign-intro-page .wd-workstation { position:relative; }
+.webdesign-intro-page .wd-desk-accessories {
+  position:relative;
+  z-index:4;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(18px,2.4vw,36px);
+  width:100%;
+  margin-top:clamp(-76px,-7vh,-58px);
+  padding-left:8%;
+  pointer-events:none;
+}
+.webdesign-intro-page .wd-keyboard {
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  gap:3px;
+  width:clamp(150px,18vw,270px);
+  height:clamp(20px,2.5vh,29px);
+  padding:4px 6px;
+  border:1px solid rgba(180,151,121,.58);
+  border-radius:5px;
+  background:linear-gradient(180deg,#302c29,#11100f 70%);
+  box-shadow:0 7px 12px rgba(0,0,0,.62),0 1px 0 rgba(245,221,192,.18) inset;
+  transform:perspective(300px) rotateX(12deg);
+}
+.webdesign-intro-page .wd-keyboard span {
+  display:block;
+  border-radius:1px;
+  background:linear-gradient(180deg,#71665b,#282421);
+  box-shadow:0 1px 1px rgba(0,0,0,.8);
+}
+.webdesign-intro-page .wd-mouse {
+  width:clamp(18px,2vw,29px);
+  height:clamp(27px,3.2vh,38px);
+  border:1px solid rgba(184,155,126,.65);
+  border-radius:48% 48% 44% 44%;
+  background:linear-gradient(100deg,#151311,#51473e 48%,#171411);
+  box-shadow:0 6px 10px rgba(0,0,0,.58),0 1px 0 rgba(245,221,192,.2) inset;
+  transform:rotate(12deg);
+}
+.webdesign-intro-page .wd-workstation-caption { margin-top:8px; }
+@media(max-width:1100px) {
+  .webdesign-intro-page .wd-monitor::after { height:clamp(55px,6vh,78px); }
+  .webdesign-intro-page .wd-monitor::before { top:calc(100% + clamp(48px,5vh,65px)); }
+  .webdesign-intro-page .wd-monitors { padding-bottom:clamp(62px,6.3vh,82px); }
+  .webdesign-intro-page .wd-desk-accessories { margin-top:-52px; }
+}
+@media(max-width:700px) {
+  .webdesign-intro-page .wd-monitor::after { height:32px; }
+  .webdesign-intro-page .wd-monitor::before { top:calc(100% + 24px); width:34px; }
+  .webdesign-intro-page .wd-monitors { padding-bottom:30px; }
+  .webdesign-intro-page .wd-desk-accessories { margin-top:-20px; gap:10px; }
+  .webdesign-intro-page .wd-keyboard { width:110px; height:15px; gap:2px; padding:3px; }
+  .webdesign-intro-page .wd-mouse { width:13px; height:20px; }
+}
