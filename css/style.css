@@ -785,3 +785,16 @@ body:not(.world-page) .world-entries { z-index: 3; }
     opacity: .9;
   }
 }
+
+
+/* Shared contact email links */
+.site-footer .footer-email {
+  color:var(--muted);
+  text-decoration:none;
+  letter-spacing:.08em;
+  transition:color .2s ease;
+}
+.site-footer .footer-email:hover,
+.site-footer .footer-email:focus-visible {
+  color:var(--cognac-light);
+}
