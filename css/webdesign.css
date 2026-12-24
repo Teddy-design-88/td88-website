@@ -820,3 +820,41 @@ body.webdesign-experience-page {
     height:5px;
   }
 }
+
+
+/* Wrap-around triple-monitor ergonomics */
+@media(min-width:1101px) {
+  .webdesign-intro-page .wd-workstation {
+    width:92%;
+    margin-left:auto;
+    transform:none;
+  }
+  .webdesign-intro-page .wd-monitors {
+    perspective:1500px;
+    transform-style:preserve-3d;
+  }
+  .webdesign-intro-page .wd-monitor:first-child {
+    transform:rotateY(-13deg);
+    transform-origin:right center;
+  }
+  .webdesign-intro-page .wd-monitor:nth-child(2) {
+    transform:translateZ(8px);
+    transform-origin:center center;
+  }
+  .webdesign-intro-page .wd-monitor:last-child {
+    transform:rotateY(13deg);
+    transform-origin:left center;
+  }
+}
+@media(min-width:701px) and (max-width:1100px) {
+  .webdesign-intro-page .wd-workstation { width:94%; margin-inline:auto; }
+  .webdesign-intro-page .wd-monitors { perspective:1200px; transform-style:preserve-3d; }
+  .webdesign-intro-page .wd-monitor:first-child {
+    transform:rotateY(-9deg);
+    transform-origin:right center;
+  }
+  .webdesign-intro-page .wd-monitor:last-child {
+    transform:rotateY(9deg);
+    transform-origin:left center;
+  }
+}
