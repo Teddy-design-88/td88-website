@@ -798,3 +798,32 @@ body:not(.world-page) .world-entries { z-index: 3; }
 .site-footer .footer-email:focus-visible {
   color:var(--cognac-light);
 }
+
+
+/* TD88 — shared contact dialog */
+.td88-contact-dialog{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:1.25rem;background:rgba(7,6,5,.78);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .24s ease,visibility .24s ease}
+.td88-contact-dialog.is-open{opacity:1;visibility:visible;pointer-events:auto}
+.td88-contact-panel{position:relative;width:min(100%,620px);max-height:min(90svh,850px);overflow:auto;padding:clamp(1.4rem,4vw,2.7rem);color:#f4eee7;background:linear-gradient(145deg,rgba(35,27,23,.98),rgba(15,13,12,.98));border:1px solid rgba(202,139,88,.42);border-radius:5px;box-shadow:0 28px 90px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,230,205,.08);transform:translateY(14px) scale(.985);transition:transform .24s ease}
+.td88-contact-dialog.is-open .td88-contact-panel{transform:translateY(0) scale(1)}
+.td88-contact-close{position:absolute;top:1rem;right:1rem;width:40px;height:40px;display:grid;place-items:center;color:#e7d8ca;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13);border-radius:50%;font-size:1.35rem;cursor:pointer}
+.td88-contact-kicker{margin:0 3rem .8rem 0;color:#d59a68;font-size:.68rem;letter-spacing:.2em}
+.td88-contact-title{margin:0;font:600 clamp(2rem,5vw,3rem)/1.05 "Playfair Display",Georgia,serif}
+.td88-contact-intro{margin:.85rem 0 1.5rem;color:rgba(244,238,231,.72);line-height:1.6;font-size:.92rem}
+.td88-contact-form{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.td88-contact-field{display:grid;gap:.42rem;min-width:0}
+.td88-contact-field--full{grid-column:1/-1}
+.td88-contact-field label{color:rgba(244,238,231,.82);font-size:.75rem;letter-spacing:.04em}
+.td88-contact-field input,.td88-contact-field textarea{width:100%;min-width:0;padding:.82rem .9rem;color:#f8f2eb;background:rgba(255,255,255,.055);border:1px solid rgba(226,196,168,.22);border-radius:3px;outline:none;font:inherit;font-size:.9rem;transition:border-color .2s ease,background .2s ease}
+.td88-contact-field input:focus,.td88-contact-field textarea:focus{border-color:#d59a68;background:rgba(255,255,255,.085)}
+.td88-contact-field textarea{min-height:140px;resize:vertical}
+.td88-contact-honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+.td88-contact-submit{grid-column:1/-1;min-height:49px;padding:.9rem 1.25rem;color:#17110e;background:linear-gradient(110deg,#e1b080,#bd7947);border:0;border-radius:3px;font:700 .72rem "DM Sans",sans-serif;letter-spacing:.13em;text-transform:uppercase;cursor:pointer;transition:filter .2s ease,transform .2s ease}
+.td88-contact-submit:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.td88-contact-submit:disabled{opacity:.65;cursor:wait;transform:none}
+.td88-contact-status{grid-column:1/-1;min-height:1.3rem;margin:0;color:#e4b98e;font-size:.85rem;line-height:1.5}
+.td88-contact-privacy{grid-column:1/-1;margin:-.35rem 0 0;color:rgba(244,238,231,.52);font-size:.7rem;line-height:1.5}
+.td88-contact-alternative{margin:1.3rem 0 0;padding-top:1rem;border-top:1px solid rgba(255,255,255,.11);color:rgba(244,238,231,.68);font-size:.82rem}
+.td88-contact-alternative a{color:#e1b080;text-decoration:none;border-bottom:1px solid rgba(225,176,128,.45)}
+.td88-contact-alternative a:hover{color:#f4d0ad}
+@media(max-width:560px){.td88-contact-dialog{padding:.65rem}.td88-contact-panel{padding:1.35rem 1rem 1.2rem;max-height:94svh}.td88-contact-form{grid-template-columns:1fr;gap:.8rem}.td88-contact-field--full,.td88-contact-submit,.td88-contact-status,.td88-contact-privacy{grid-column:1}.td88-contact-field textarea{min-height:120px}}
+@media(prefers-reduced-motion:reduce){.td88-contact-dialog,.td88-contact-panel,.td88-contact-field input,.td88-contact-field textarea{transition:none}}
