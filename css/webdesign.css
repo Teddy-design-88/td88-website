@@ -986,25 +986,75 @@ body.webdesign-experience-page {
 }
 
 
-/* EXPERIENCE — use the supplied TD88 atelier render as the opening philosophy scene */
+/* EXPERIENCE — one continuous atelier environment across the full page */
+.webdesign-experience-page {
+  position:relative;
+  isolation:isolate;
+  background:#17110e !important;
+}
+.webdesign-experience-page::before {
+  content:"";
+  position:fixed;
+  z-index:-1;
+  inset:0;
+  pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(13,10,9,.54) 0%,rgba(13,10,9,.66) 48%,rgba(13,10,9,.78) 100%),
+    url("../assets/bg_webdesign_experience.png") center center / cover no-repeat;
+}
+.webdesign-experience-page main {
+  position:relative;
+  z-index:0;
+  background:transparent;
+}
 .webdesign-experience-page .wd-intro {
   position:relative;
   isolation:isolate;
   min-height:min(820px,calc(100svh - 76px));
   align-items:center;
-  background:
-    linear-gradient(90deg,rgba(13,10,9,.9) 0%,rgba(13,10,9,.78) 43%,rgba(13,10,9,.48) 100%),
-    url("../assets/bg_webdesign_experience.png") center 52% / cover no-repeat;
+  background:linear-gradient(90deg,rgba(13,10,9,.24),rgba(13,10,9,.08));
 }
 .webdesign-experience-page .wd-intro > * {
   position:relative;
   z-index:1;
 }
+.webdesign-experience-page .wd-offerings,
+.webdesign-experience-page .wd-apps,
+.webdesign-experience-page .wd-work {
+  background:rgba(22,16,13,.30);
+}
+.webdesign-experience-page .wd-events,
+.webdesign-experience-page .wd-process {
+  background:rgba(13,10,9,.44);
+}
+.webdesign-experience-page .wd-contact {
+  background:
+    radial-gradient(ellipse at 50% 100%,rgba(125,62,45,.24),transparent 62%),
+    rgba(13,10,9,.58);
+}
+.webdesign-experience-page .wd-footer {
+  background:rgba(10,8,7,.78);
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
+  border-top:1px solid rgba(213,138,76,.22);
+}
 @media(max-width:700px) {
+  .webdesign-experience-page::before {
+    background:
+      linear-gradient(180deg,rgba(13,10,9,.68),rgba(13,10,9,.76)),
+      url("../assets/bg_webdesign_experience.png") 58% center / cover no-repeat;
+  }
   .webdesign-experience-page .wd-intro {
     min-height:0;
-    background:
-      linear-gradient(180deg,rgba(13,10,9,.78),rgba(13,10,9,.9)),
-      url("../assets/bg_webdesign_experience.png") 58% center / cover no-repeat;
+    background:rgba(13,10,9,.16);
+  }
+  .webdesign-experience-page .wd-offerings,
+  .webdesign-experience-page .wd-apps,
+  .webdesign-experience-page .wd-work {
+    background:rgba(22,16,13,.42);
+  }
+  .webdesign-experience-page .wd-events,
+  .webdesign-experience-page .wd-process {
+    background:rgba(13,10,9,.52);
   }
 }
