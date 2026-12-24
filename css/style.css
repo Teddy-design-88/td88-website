@@ -827,3 +827,5 @@ body:not(.world-page) .world-entries { z-index: 3; }
 .td88-contact-alternative a:hover{color:#f4d0ad}
 @media(max-width:560px){.td88-contact-dialog{padding:.65rem}.td88-contact-panel{padding:1.35rem 1rem 1.2rem;max-height:94svh}.td88-contact-form{grid-template-columns:1fr;gap:.8rem}.td88-contact-field--full,.td88-contact-submit,.td88-contact-status,.td88-contact-privacy{grid-column:1}.td88-contact-field textarea{min-height:120px}}
 @media(prefers-reduced-motion:reduce){.td88-contact-dialog,.td88-contact-panel,.td88-contact-field input,.td88-contact-field textarea{transition:none}}
+
+body.contact-dialog-open{overflow:hidden}
