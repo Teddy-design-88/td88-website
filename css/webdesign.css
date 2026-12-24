@@ -753,3 +753,70 @@ body.webdesign-experience-page {
   .webdesign-intro-page .ai-top { font-size:4.5px; }
   .webdesign-intro-page .chat-bubble { font-size:4.5px; }
 }
+
+
+/* Realistic monitor stands reaching down to the desk */
+.webdesign-intro-page .wd-monitors {
+  position:relative;
+  padding-bottom:clamp(42px,5.2vh,62px);
+}
+.webdesign-intro-page .wd-monitor {
+  position:relative;
+  isolation:isolate;
+}
+.webdesign-intro-page .wd-monitor::after {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  top:calc(100% - 18px);
+  left:50%;
+  width:clamp(24px,2.4vw,38px);
+  height:clamp(46px,5.2vh,66px);
+  transform:translateX(-50%);
+  background:
+    linear-gradient(90deg,rgba(8,8,8,.95),#292725 22%,#77716b 48%,#302d2a 76%,rgba(5,5,5,.96));
+  clip-path:polygon(35% 0,65% 0,100% 100%,0 100%);
+  filter:drop-shadow(0 5px 5px rgba(0,0,0,.65));
+}
+.webdesign-intro-page .wd-monitor::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  top:calc(100% + clamp(30px,3.8vh,48px));
+  left:50%;
+  width:clamp(76px,8vw,118px);
+  height:clamp(7px,.8vh,10px);
+  transform:translateX(-50%);
+  border-radius:50% 50% 3px 3px;
+  background:linear-gradient(180deg,#77716a 0%,#34302c 35%,#11100f 100%);
+  box-shadow:0 7px 10px rgba(0,0,0,.6),0 1px 1px rgba(230,205,180,.35) inset;
+}
+.webdesign-intro-page .monitor-caption {
+  position:relative;
+  z-index:1;
+  text-shadow:0 1px 4px rgba(0,0,0,.95),0 0 8px rgba(0,0,0,.9);
+}
+@media(max-width:1100px) {
+  .webdesign-intro-page .wd-monitors { padding-bottom:clamp(34px,4vh,48px); }
+  .webdesign-intro-page .wd-monitor::after {
+    height:clamp(34px,4vh,48px);
+    top:calc(100% - 15px);
+  }
+  .webdesign-intro-page .wd-monitor::before {
+    top:calc(100% + clamp(22px,3vh,34px));
+    width:clamp(55px,10vw,90px);
+  }
+}
+@media(max-width:700px) {
+  .webdesign-intro-page .wd-monitors { padding-bottom:25px; }
+  .webdesign-intro-page .wd-monitor::after {
+    width:12px;
+    height:27px;
+    top:calc(100% - 12px);
+  }
+  .webdesign-intro-page .wd-monitor::before {
+    top:calc(100% + 15px);
+    width:36px;
+    height:5px;
+  }
+}
