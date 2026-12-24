@@ -1058,3 +1058,19 @@ body.webdesign-experience-page {
     background:rgba(13,10,9,.52);
   }
 }
+
+
+/* Direct email links in WEBDESIGN footers */
+.wd-intro-footer .footer-email,
+.wd-footer .footer-email {
+  color:rgba(220,207,193,.78);
+  text-decoration:none;
+  letter-spacing:.08em;
+  transition:color .2s ease;
+}
+.wd-intro-footer .footer-email:hover,
+.wd-intro-footer .footer-email:focus-visible,
+.wd-footer .footer-email:hover,
+.wd-footer .footer-email:focus-visible {
+  color:#e2a16a;
+}
