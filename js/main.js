@@ -93,7 +93,7 @@ if (menuToggle && siteMenu) {
     const values = Object.fromEntries(new FormData(form).entries());
     const payload = {name:values.name,email:values.email,subject:values.subject,message:values.message,_replyto:values.email,_subject:"TD88 — "+values.subject,_template:"table",_honey:values._honey||""};
     try {
-      const response = await fetch("https://formsubmit.co/ajax/" + encodeURIComponent(recipient), {
+      const response = await fetch("https://formsubmit.co/ajax/" + recipient, {
         method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(payload)
       });
       const result = await response.json();
