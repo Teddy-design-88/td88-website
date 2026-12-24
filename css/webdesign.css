@@ -984,3 +984,27 @@ body.webdesign-experience-page {
   .webdesign-intro-page .wd-monitor:first-child { transform:rotateY(20deg); }
   .webdesign-intro-page .wd-monitor:last-child { transform:rotateY(-20deg); }
 }
+
+
+/* EXPERIENCE — use the supplied TD88 atelier render as the opening philosophy scene */
+.webdesign-experience-page .wd-intro {
+  position:relative;
+  isolation:isolate;
+  min-height:min(820px,calc(100svh - 76px));
+  align-items:center;
+  background:
+    linear-gradient(90deg,rgba(13,10,9,.9) 0%,rgba(13,10,9,.78) 43%,rgba(13,10,9,.48) 100%),
+    url("../assets/bg_webdesign_experience.png") center 52% / cover no-repeat;
+}
+.webdesign-experience-page .wd-intro > * {
+  position:relative;
+  z-index:1;
+}
+@media(max-width:700px) {
+  .webdesign-experience-page .wd-intro {
+    min-height:0;
+    background:
+      linear-gradient(180deg,rgba(13,10,9,.78),rgba(13,10,9,.9)),
+      url("../assets/bg_webdesign_experience.png") 58% center / cover no-repeat;
+  }
+}
