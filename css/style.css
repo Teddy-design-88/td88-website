@@ -298,7 +298,7 @@ button { font: inherit; }
 
 
 /* HOME PAGE: fixed one-screen layout, no page scroll */
-html { height:100%; overflow:hidden; }
+html { min-height:100%; overflow-x:hidden; overflow-y:auto; }
 body:not(.world-page) {
   height:100svh;
   min-height:0;
