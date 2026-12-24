@@ -379,3 +379,150 @@ body.webdesign-page {
   html { scroll-behavior:auto; }
   .wd-enter-content { transition:none; }
 }
+
+/* INTRO PAGE: fixed viewport with header and footer; no page scrolling */
+html.wd-intro-document {
+  width:100%;
+  height:100%;
+  min-height:0;
+  overflow:hidden;
+  scroll-behavior:auto;
+}
+body.webdesign-intro-page {
+  width:100%;
+  height:100svh;
+  min-height:0;
+  max-height:100svh;
+  overflow:hidden;
+  overscroll-behavior:none;
+}
+.webdesign-intro-page .site-header {
+  position:fixed;
+  z-index:60;
+  top:0;right:0;left:0;
+  min-height:76px;
+  padding:.65rem clamp(1.25rem,5vw,5rem);
+  background:rgba(12,9,8,.42);
+  border-bottom:1px solid rgba(213,138,76,.22);
+  -webkit-backdrop-filter:blur(16px);
+  backdrop-filter:blur(16px);
+}
+.webdesign-intro-page .site-menu {
+  z-index:55;
+  background:rgba(13,10,9,.78);
+  -webkit-backdrop-filter:blur(20px);
+  backdrop-filter:blur(20px);
+}
+.webdesign-intro-page main { height:100%; min-height:0; }
+.webdesign-intro-page .wd-hero {
+  display:grid;
+  width:100%;
+  height:100svh;
+  min-height:0;
+  max-height:100svh;
+  grid-template-columns:minmax(290px,.78fr) minmax(0,1.22fr);
+  align-items:center;
+  padding:clamp(5.5rem,10vh,7.5rem) clamp(1.25rem,5vw,5rem) 5rem;
+  overflow:hidden;
+}
+.webdesign-intro-page .wd-hero-copy { max-width:590px; }
+.webdesign-intro-page .wd-actions { margin-top:1.5rem; }
+.webdesign-intro-page .wd-hero-bottom,
+.webdesign-intro-page .wd-enter-content { display:none !important; }
+.wd-intro-footer {
+  position:fixed;
+  z-index:45;
+  right:0;bottom:0;left:0;
+  display:flex;
+  min-height:58px;
+  align-items:center;
+  justify-content:space-between;
+  gap:1rem;
+  padding:.65rem clamp(1.25rem,5vw,5rem);
+  border-top:1px solid rgba(213,138,76,.28);
+  background:rgba(12,9,8,.58);
+  color:rgba(240,233,223,.78);
+  font-size:.58rem;
+  letter-spacing:.16em;
+  -webkit-backdrop-filter:blur(16px);
+  backdrop-filter:blur(16px);
+}
+.wd-intro-footer .wd-footer-brand {
+  color:#e2a16a;
+  font:700 1.25rem "Playfair Display",serif;
+  letter-spacing:-.08em;
+}
+/* EXPERIENCE PAGE: independent scrollable content with persistent translucent header */
+html:has(body.webdesign-experience-page) {
+  height:auto;
+  min-height:100%;
+  overflow-x:hidden;
+  overflow-y:auto;
+  scroll-behavior:smooth;
+}
+body.webdesign-experience-page {
+  display:block;
+  width:100%;
+  height:auto;
+  min-height:100vh;
+  max-height:none;
+  overflow-x:hidden;
+  overflow-y:visible;
+  overscroll-behavior-y:auto;
+}
+.webdesign-experience-page .site-header {
+  position:fixed;
+  z-index:60;
+  top:0;right:0;left:0;
+  min-height:76px;
+  background:rgba(12,9,8,.58);
+  border-bottom:1px solid rgba(213,138,76,.22);
+  -webkit-backdrop-filter:blur(16px);
+  backdrop-filter:blur(16px);
+}
+.webdesign-experience-page .site-menu {
+  z-index:55;
+  background:rgba(13,10,9,.82);
+  -webkit-backdrop-filter:blur(20px);
+  backdrop-filter:blur(20px);
+}
+.webdesign-experience-page main { display:block; min-height:0; padding-top:76px; }
+.webdesign-experience-page .wd-section,
+.webdesign-experience-page .wd-contact { scroll-margin-top:94px; }
+.webdesign-experience-page .wd-footer { position:relative; }
+@media(max-width:1100px) {
+  .webdesign-intro-page .wd-hero {
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    gap:2rem;
+    padding-top:6.5rem;
+    padding-bottom:5rem;
+  }
+  .webdesign-intro-page .wd-hero-copy { max-width:760px; }
+  .webdesign-intro-page .wd-workstation { width:min(100%,900px); }
+}
+@media(max-width:700px) {
+  .webdesign-intro-page .site-header,
+  .webdesign-experience-page .site-header { min-height:66px; padding:.55rem 1rem; }
+  .webdesign-intro-page .wd-hero {
+    justify-content:flex-start;
+    gap:1.2rem;
+    padding:5.7rem 1rem 4.5rem;
+  }
+  .webdesign-intro-page .wd-hero h1 { font-size:clamp(2.4rem,9vw,4rem); }
+  .webdesign-intro-page .wd-sublead { font-size:.76rem; line-height:1.55; }
+  .webdesign-intro-page .wd-note { display:none; }
+  .wd-intro-footer { min-height:44px; padding:.45rem 1rem; font-size:.45rem; }
+}
+@media(max-height:760px) and (min-width:701px) {
+  .webdesign-intro-page .wd-hero { padding-top:5.2rem; padding-bottom:4rem; gap:1.5rem; }
+  .webdesign-intro-page .wd-hero-copy { padding:1.1rem 1.4rem; }
+  .webdesign-intro-page .wd-hero h1 { font-size:clamp(2.5rem,4.2vw,4.5rem); margin:.7rem 0; }
+  .webdesign-intro-page .wd-lead { font-size:1rem; }
+  .webdesign-intro-page .wd-sublead { margin-top:.5rem; font-size:.8rem; }
+  .webdesign-intro-page .wd-actions { margin-top:1rem; }
+}
+@media(prefers-reduced-motion:reduce) {
+  html:has(body.webdesign-experience-page) { scroll-behavior:auto; }
+}
