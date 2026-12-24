@@ -829,3 +829,12 @@ body:not(.world-page) .world-entries { z-index: 3; }
 @media(prefers-reduced-motion:reduce){.td88-contact-dialog,.td88-contact-panel,.td88-contact-field input,.td88-contact-field textarea{transition:none}}
 
 body.contact-dialog-open{overflow:hidden}
+
+/* Footer shortcut to the shared contact popup */
+.site-footer .footer-contact-trigger,.wd-footer .footer-contact-trigger,.wd-intro-footer .footer-contact-trigger{
+  color:#e2a16a;text-decoration:none;letter-spacing:.12em;white-space:nowrap;
+  transition:color .2s ease;
+}
+.site-footer .footer-contact-trigger:hover,.site-footer .footer-contact-trigger:focus-visible,
+.wd-footer .footer-contact-trigger:hover,.wd-footer .footer-contact-trigger:focus-visible,
+.wd-intro-footer .footer-contact-trigger:hover,.wd-intro-footer .footer-contact-trigger:focus-visible{color:#f4d0ad}
