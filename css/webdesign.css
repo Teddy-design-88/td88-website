@@ -210,3 +210,41 @@
   .wd-hero { background-position:center center; }
   .wd-hero-copy { padding:1.15rem; background:rgba(13,10,9,.52); }
 }
+
+/* PAGE SCROLL MODEL — homepage stays fixed; this world page scrolls normally */
+html {
+  min-height:100%;
+  height:auto;
+  overflow-x:hidden;
+  overflow-y:auto;
+  scroll-behavior:smooth;
+}
+body.webdesign-page {
+  display:block;
+  width:100%;
+  height:auto;
+  min-height:100vh;
+  max-height:none;
+  overflow-x:hidden;
+  overflow-y:visible;
+  overscroll-behavior-y:auto;
+}
+.webdesign-page .site-header {
+  position:fixed;
+  z-index:40;
+  background:linear-gradient(180deg,rgba(9,7,6,.78),rgba(9,7,6,.22));
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+}
+.webdesign-page main { display:block; min-height:0; }
+.webdesign-page .wd-hero {
+  min-height:100svh;
+  height:auto;
+  max-height:none;
+  scroll-margin-top:0;
+}
+.webdesign-page .wd-section,
+.webdesign-page .wd-contact { scroll-margin-top:88px; }
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto; }
+}
