@@ -108,3 +108,47 @@ if (menuToggle && siteMenu) {
     }
   });
 })();
+
+
+/* TD88 EXPERIENCE — fullpage scene navigation */
+(() => {
+  const page = document.querySelector(".webdesign-experience-page");
+  if (!page) return;
+  const scenes = [...page.querySelectorAll("main > [data-scene]")];
+  const dots = [...page.querySelectorAll(".wd-scene-dots a")];
+  const prev = page.querySelector("[data-scene-prev]");
+  const next = page.querySelector("[data-scene-next]");
+  if (!scenes.length) return;
+  let active = 0;
+  let wheelLocked = false;
+  const go = (index) => {
+    const target = Math.max(0, Math.min(scenes.length - 1, index));
+    scenes[target].scrollIntoView({behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",block:"start"});
+  };
+  const update = () => {
+    const marker = window.innerHeight * .48;
+    let best = 0, distance = Infinity;
+    scenes.forEach((scene,index) => {
+      const rect = scene.getBoundingClientRect();
+      const d = Math.abs(rect.top - (marker - rect.height * .48));
+      if (d < distance) { distance = d; best = index; }
+    });
+    active = best;
+    dots.forEach((dot,index) => {
+      if (index === active) dot.setAttribute("aria-current","step");
+      else dot.removeAttribute("aria-current");
+    });
+  };
+  prev?.addEventListener("click",() => go(active - 1));
+  next?.addEventListener("click",() => go(active + 1));
+  dots.forEach((dot,index) => dot.addEventListener("click",event => { event.preventDefault(); go(index); }));
+  document.addEventListener("keydown",event => {
+    if (document.querySelector(".td88-contact-dialog.is-open")) return;
+    if (["ArrowDown","PageDown"].includes(event.key)) { event.preventDefault(); go(active + 1); }
+    else if (["ArrowUp","PageUp"].includes(event.key)) { event.preventDefault(); go(active - 1); }
+    else if (event.key === "Home") { event.preventDefault(); go(0); }
+    else if (event.key === "End") { event.preventDefault(); go(scenes.length - 1); }
+  });
+  window.addEventListener("scroll",() => { if (!wheelLocked) window.requestAnimationFrame(update); },{passive:true});
+  update();
+})();
