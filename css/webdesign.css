@@ -986,11 +986,14 @@ body.webdesign-experience-page {
 }
 
 
-/* EXPERIENCE — unified atelier environment */
+/* EXPERIENCE — one-page vertical scene gallery */
 .webdesign-experience-page {
   position:relative;
   isolation:isolate;
   background:#17110e !important;
+  scroll-behavior:smooth;
+  scroll-snap-type:y mandatory;
+  scroll-padding-top:0;
 }
 .webdesign-experience-page::before {
   content:"";
@@ -999,8 +1002,15 @@ body.webdesign-experience-page {
   inset:0;
   pointer-events:none;
   background:
-    linear-gradient(180deg,rgba(13,10,9,.48) 0%,rgba(13,10,9,.58) 48%,rgba(13,10,9,.68) 100%),
+    linear-gradient(180deg,rgba(13,10,9,.48),rgba(13,10,9,.60) 52%,rgba(13,10,9,.68)),
     url("../assets/bg_webdesign_experience.png") center center / cover no-repeat;
+}
+.webdesign-experience-page .site-header {
+  position:fixed;
+  z-index:100;
+  top:0;
+  right:0;
+  left:0;
 }
 .webdesign-experience-page main {
   position:relative;
@@ -1011,6 +1021,13 @@ body.webdesign-experience-page {
 .webdesign-experience-page main > .wd-contact {
   position:relative;
   isolation:isolate;
+  box-sizing:border-box;
+  min-height:100svh;
+  padding:clamp(7.5rem,12vh,9rem) clamp(1.25rem,8vw,8rem) clamp(4.5rem,8vh,6rem);
+  display:grid;
+  align-content:center;
+  scroll-snap-align:start;
+  scroll-snap-stop:always;
   background:transparent;
 }
 .webdesign-experience-page main > .wd-section::before {
@@ -1028,23 +1045,17 @@ body.webdesign-experience-page {
   left:clamp(1.25rem,12vw,12rem);
   right:clamp(1.25rem,12vw,12rem);
   height:1px;
-  background:linear-gradient(90deg,transparent,rgba(213,138,76,.34),transparent);
+  background:linear-gradient(90deg,transparent,rgba(213,138,76,.28),transparent);
 }
 .webdesign-experience-page .wd-intro {
-  min-height:min(820px,calc(100svh - 76px));
-  align-items:center;
-  padding-top:clamp(8rem,13vh,11rem);
-  padding-bottom:clamp(6rem,10vh,9rem);
+  grid-template-columns:minmax(0,1fr) minmax(0,.92fr);
+  gap:clamp(2rem,7vw,7rem);
+  min-height:100svh;
 }
 .webdesign-experience-page .wd-intro::before {
-  background:
-    linear-gradient(90deg,rgba(13,10,9,.18),rgba(13,10,9,.08) 55%,rgba(13,10,9,.22)),
-    linear-gradient(180deg,rgba(13,10,9,.12),rgba(13,10,9,.38));
+  background:linear-gradient(90deg,rgba(13,10,9,.18),rgba(13,10,9,.08) 55%,rgba(13,10,9,.22));
 }
-.webdesign-experience-page .wd-intro > * {
-  position:relative;
-  z-index:1;
-}
+.webdesign-experience-page .wd-intro > * { position:relative; z-index:1; }
 .webdesign-experience-page .wd-offerings::before,
 .webdesign-experience-page .wd-apps::before,
 .webdesign-experience-page .wd-work::before {
@@ -1054,37 +1065,114 @@ body.webdesign-experience-page {
 .webdesign-experience-page .wd-process::before {
   background:linear-gradient(110deg,rgba(13,10,9,.44),rgba(13,10,9,.20) 55%,rgba(13,10,9,.38));
 }
-.webdesign-experience-page .wd-contact {
-  padding-top:clamp(6rem,10vw,9rem);
-  padding-bottom:clamp(6rem,10vw,9rem);
-  background:
-    radial-gradient(ellipse at 50% 100%,rgba(125,62,45,.26),transparent 62%),
-    linear-gradient(180deg,rgba(13,10,9,.36),rgba(13,10,9,.68));
+.webdesign-experience-page .wd-service-grid { gap:clamp(.65rem,1.2vw,1.1rem); }
+.webdesign-experience-page .wd-service-card {
+  min-height:clamp(250px,32vh,310px);
+  background:linear-gradient(145deg,rgba(43,32,25,.76),rgba(23,19,16,.68));
+  backdrop-filter:blur(5px);
+  -webkit-backdrop-filter:blur(5px);
 }
+.webdesign-experience-page .wd-contact {
+  text-align:center;
+  justify-items:center;
+  padding-top:clamp(7.5rem,12vh,9rem);
+  padding-bottom:clamp(5rem,9vh,7rem);
+  background:radial-gradient(ellipse at 50% 100%,rgba(125,62,45,.26),transparent 62%),linear-gradient(180deg,rgba(13,10,9,.36),rgba(13,10,9,.68));
+}
+.webdesign-experience-page .wd-contact > * { max-width:56rem; }
 .webdesign-experience-page .wd-footer {
-  background:rgba(10,8,7,.82);
-  -webkit-backdrop-filter:blur(12px);
-  backdrop-filter:blur(12px);
+  position:relative;
+  z-index:2;
+  background:rgba(10,8,7,.9);
   border-top:1px solid rgba(213,138,76,.22);
 }
+.webdesign-experience-page .wd-scene-nav {
+  position:fixed;
+  z-index:90;
+  top:50%;
+  right:clamp(.65rem,2vw,2rem);
+  transform:translateY(-50%);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:.65rem;
+  padding:.65rem .45rem;
+  border:1px solid rgba(213,138,76,.2);
+  border-radius:999px;
+  background:rgba(12,9,8,.55);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+}
+.webdesign-experience-page .wd-scene-arrow,
+.webdesign-experience-page .wd-scene-dots a {
+  display:grid;
+  place-items:center;
+  width:30px;
+  height:30px;
+  border:0;
+  border-radius:50%;
+  background:transparent;
+  color:#d8c8b8;
+  font:600 .58rem "DM Sans",sans-serif;
+  text-decoration:none;
+  cursor:pointer;
+  transition:background .2s,color .2s,transform .2s;
+}
+.webdesign-experience-page .wd-scene-arrow:hover,
+.webdesign-experience-page .wd-scene-dots a:hover,
+.webdesign-experience-page .wd-scene-dots a[aria-current="step"] {
+  color:#1b110b;
+  background:var(--wd-cognac);
+}
+.webdesign-experience-page .wd-scene-dots { display:flex; flex-direction:column; gap:.3rem; }
+.webdesign-experience-page .wd-scene-arrow { font-size:1rem; }
+@media(max-height:760px) and (min-width:701px) {
+  .webdesign-experience-page main > .wd-section,
+  .webdesign-experience-page main > .wd-contact {
+    padding-top:6.5rem;
+    padding-bottom:3rem;
+  }
+  .webdesign-experience-page .wd-section-heading h2,
+  .webdesign-experience-page .wd-contact h2 { font-size:clamp(2.2rem,4vw,3.8rem); }
+  .webdesign-experience-page .wd-service-card { min-height:230px; padding:1.1rem; }
+  .webdesign-experience-page .wd-service-card p { min-height:0; }
+}
+@media(max-width:900px) {
+  .webdesign-experience-page .wd-intro { grid-template-columns:1fr 1fr; gap:2rem; }
+  .webdesign-experience-page .wd-service-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .webdesign-experience-page .wd-service-card { min-height:220px; }
+  .webdesign-experience-page .wd-service-card p { min-height:0; }
+}
 @media(max-width:700px) {
+  .webdesign-experience-page { scroll-snap-type:y proximity; }
   .webdesign-experience-page::before {
-    background:
-      linear-gradient(180deg,rgba(13,10,9,.62),rgba(13,10,9,.72)),
-      url("../assets/bg_webdesign_experience.png") 58% center / cover no-repeat;
+    background:linear-gradient(180deg,rgba(13,10,9,.62),rgba(13,10,9,.72)),url("../assets/bg_webdesign_experience.png") 58% center / cover no-repeat;
   }
-  .webdesign-experience-page .wd-intro {
-    min-height:0;
-    padding-top:7.5rem;
-    padding-bottom:4.5rem;
+  .webdesign-experience-page main > .wd-section,
+  .webdesign-experience-page main > .wd-contact {
+    min-height:100svh;
+    padding:7.5rem 1.25rem 5rem;
   }
-  .webdesign-experience-page main > .wd-section::before {
-    background:linear-gradient(90deg,rgba(13,10,9,.46),rgba(13,10,9,.28));
+  .webdesign-experience-page .wd-intro { grid-template-columns:1fr; gap:1.5rem; }
+  .webdesign-experience-page .wd-service-grid { grid-template-columns:1fr 1fr; gap:.65rem; margin-top:1.5rem; }
+  .webdesign-experience-page .wd-service-card { min-height:0; padding:1rem .85rem; }
+  .webdesign-experience-page .wd-service-card p { font-size:.75rem; }
+  .webdesign-experience-page .wd-service-card a { font-size:.65rem; }
+  .webdesign-experience-page .wd-app-list>div { grid-template-columns:32px 1fr; gap:.5rem; }
+  .webdesign-experience-page .wd-app-list small { grid-column:2; }
+  .webdesign-experience-page .wd-events { grid-template-columns:1fr; gap:1.5rem; }
+  .webdesign-experience-page .wd-visual-placeholder { min-height:180px; }
+  .webdesign-experience-page .wd-steps { grid-template-columns:1fr 1fr; }
+  .webdesign-experience-page .wd-scene-nav {
+    top:auto; right:50%; bottom:.65rem; transform:translateX(50%);
+    flex-direction:row; gap:.25rem; padding:.3rem .5rem;
   }
-  .webdesign-experience-page main > .wd-section + .wd-section::after {
-    left:1.2rem;
-    right:1.2rem;
-  }
+  .webdesign-experience-page .wd-scene-dots { flex-direction:row; gap:.1rem; }
+  .webdesign-experience-page .wd-scene-arrow,
+  .webdesign-experience-page .wd-scene-dots a { width:27px; height:27px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .webdesign-experience-page { scroll-behavior:auto; }
 }
 
 
