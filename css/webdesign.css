@@ -986,7 +986,7 @@ body.webdesign-experience-page {
 }
 
 
-/* EXPERIENCE — one continuous atelier environment across the full page */
+/* EXPERIENCE — unified atelier environment */
 .webdesign-experience-page {
   position:relative;
   isolation:isolate;
@@ -999,7 +999,7 @@ body.webdesign-experience-page {
   inset:0;
   pointer-events:none;
   background:
-    linear-gradient(180deg,rgba(13,10,9,.54) 0%,rgba(13,10,9,.66) 48%,rgba(13,10,9,.78) 100%),
+    linear-gradient(180deg,rgba(13,10,9,.48) 0%,rgba(13,10,9,.58) 48%,rgba(13,10,9,.68) 100%),
     url("../assets/bg_webdesign_experience.png") center center / cover no-repeat;
 }
 .webdesign-experience-page main {
@@ -1007,33 +1007,62 @@ body.webdesign-experience-page {
   z-index:0;
   background:transparent;
 }
-.webdesign-experience-page .wd-intro {
+.webdesign-experience-page main > .wd-section,
+.webdesign-experience-page main > .wd-contact {
   position:relative;
   isolation:isolate;
+  background:transparent;
+}
+.webdesign-experience-page main > .wd-section::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(90deg,rgba(13,10,9,.34),rgba(13,10,9,.12) 52%,rgba(13,10,9,.30));
+}
+.webdesign-experience-page main > .wd-section + .wd-section::after {
+  content:"";
+  position:absolute;
+  top:0;
+  left:clamp(1.25rem,12vw,12rem);
+  right:clamp(1.25rem,12vw,12rem);
+  height:1px;
+  background:linear-gradient(90deg,transparent,rgba(213,138,76,.34),transparent);
+}
+.webdesign-experience-page .wd-intro {
   min-height:min(820px,calc(100svh - 76px));
   align-items:center;
-  background:linear-gradient(90deg,rgba(13,10,9,.24),rgba(13,10,9,.08));
+  padding-top:clamp(8rem,13vh,11rem);
+  padding-bottom:clamp(6rem,10vh,9rem);
+}
+.webdesign-experience-page .wd-intro::before {
+  background:
+    linear-gradient(90deg,rgba(13,10,9,.18),rgba(13,10,9,.08) 55%,rgba(13,10,9,.22)),
+    linear-gradient(180deg,rgba(13,10,9,.12),rgba(13,10,9,.38));
 }
 .webdesign-experience-page .wd-intro > * {
   position:relative;
   z-index:1;
 }
-.webdesign-experience-page .wd-offerings,
-.webdesign-experience-page .wd-apps,
-.webdesign-experience-page .wd-work {
-  background:rgba(22,16,13,.30);
+.webdesign-experience-page .wd-offerings::before,
+.webdesign-experience-page .wd-apps::before,
+.webdesign-experience-page .wd-work::before {
+  background:linear-gradient(110deg,rgba(22,16,13,.38),rgba(22,16,13,.16) 52%,rgba(22,16,13,.34));
 }
-.webdesign-experience-page .wd-events,
-.webdesign-experience-page .wd-process {
-  background:rgba(13,10,9,.44);
+.webdesign-experience-page .wd-events::before,
+.webdesign-experience-page .wd-process::before {
+  background:linear-gradient(110deg,rgba(13,10,9,.44),rgba(13,10,9,.20) 55%,rgba(13,10,9,.38));
 }
 .webdesign-experience-page .wd-contact {
+  padding-top:clamp(6rem,10vw,9rem);
+  padding-bottom:clamp(6rem,10vw,9rem);
   background:
-    radial-gradient(ellipse at 50% 100%,rgba(125,62,45,.24),transparent 62%),
-    rgba(13,10,9,.58);
+    radial-gradient(ellipse at 50% 100%,rgba(125,62,45,.26),transparent 62%),
+    linear-gradient(180deg,rgba(13,10,9,.36),rgba(13,10,9,.68));
 }
 .webdesign-experience-page .wd-footer {
-  background:rgba(10,8,7,.78);
+  background:rgba(10,8,7,.82);
   -webkit-backdrop-filter:blur(12px);
   backdrop-filter:blur(12px);
   border-top:1px solid rgba(213,138,76,.22);
@@ -1041,21 +1070,20 @@ body.webdesign-experience-page {
 @media(max-width:700px) {
   .webdesign-experience-page::before {
     background:
-      linear-gradient(180deg,rgba(13,10,9,.68),rgba(13,10,9,.76)),
+      linear-gradient(180deg,rgba(13,10,9,.62),rgba(13,10,9,.72)),
       url("../assets/bg_webdesign_experience.png") 58% center / cover no-repeat;
   }
   .webdesign-experience-page .wd-intro {
     min-height:0;
-    background:rgba(13,10,9,.16);
+    padding-top:7.5rem;
+    padding-bottom:4.5rem;
   }
-  .webdesign-experience-page .wd-offerings,
-  .webdesign-experience-page .wd-apps,
-  .webdesign-experience-page .wd-work {
-    background:rgba(22,16,13,.42);
+  .webdesign-experience-page main > .wd-section::before {
+    background:linear-gradient(90deg,rgba(13,10,9,.46),rgba(13,10,9,.28));
   }
-  .webdesign-experience-page .wd-events,
-  .webdesign-experience-page .wd-process {
-    background:rgba(13,10,9,.52);
+  .webdesign-experience-page main > .wd-section + .wd-section::after {
+    left:1.2rem;
+    right:1.2rem;
   }
 }
 
