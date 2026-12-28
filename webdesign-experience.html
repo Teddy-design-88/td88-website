@@ -29,7 +29,7 @@
     <a href="journey.html"><small>04</small> <span>MY JOURNEY</span></a>
   </nav>
   <main>
-    <section class="wd-section wd-intro" id="approach">
+    <section class="wd-section wd-intro" id="approach" data-scene="01">
       <div class="wd-section-heading">
         <p class="wd-kicker">01 / OUR PHILOSOPHY</p>
         <h2>Každý skvělý projekt<br>začíná <em>nápadem.</em></h2>
@@ -41,7 +41,7 @@
       </div>
     </section>
 
-    <section class="wd-section wd-offerings" id="services">
+    <section class="wd-section wd-offerings" id="services" data-scene="02">
       <div class="wd-section-heading">
         <p class="wd-kicker">02 / WHAT WE CREATE</p>
         <h2>Co společně<br>můžeme <em>vytvořit?</em></h2>
@@ -55,7 +55,7 @@
       </div>
     </section>
 
-    <section class="wd-section wd-events">
+    <section class="wd-section wd-events" id="events" data-scene="03">
       <div class="wd-events-copy">
         <p class="wd-kicker">03 / SPECIAL EXPERIENCES</p>
         <h2>Důležité okamžiky<br>si zaslouží <em>svůj prostor.</em></h2>
@@ -67,7 +67,7 @@
       <div class="wd-visual-placeholder"><span>VISUAL PLACEHOLDER</span><strong>Ukázka svatebního<br>nebo event webu</strong><small>Obrázek / demo doplníme po společném návrhu.</small></div>
     </section>
 
-    <section class="wd-section wd-apps">
+    <section class="wd-section wd-apps" id="apps" data-scene="04">
       <div class="wd-section-heading">
         <p class="wd-kicker">04 / BEYOND WEBSITES</p>
         <h2>Někdy potřebuješ<br>víc než <em>web.</em></h2>
@@ -77,7 +77,7 @@
       <p class="wd-partner-note"><strong>TD88 × FAIST</strong> — U projektů, které potřebují pokročilejší technologie, software nebo automatizaci, propojujeme kreativní návrh s technologickým vývojem FAIST.</p>
     </section>
 
-    <section class="wd-section wd-process" id="process">
+    <section class="wd-section wd-process" id="process" data-scene="05">
       <div class="wd-section-heading">
         <p class="wd-kicker">05 / HOW WE CREATE</p>
         <h2>Od prvního „co kdyby“<br>k hotovému <em>projektu.</em></h2>
@@ -85,7 +85,7 @@
       <div class="wd-steps"><article><b>01</b><h3>Nasloucháme</h3><p>Poznáme tvůj nápad, cíle a to, co je pro tebe důležité.</p></article><article><b>02</b><h3>Hledáme podobu</h3><p>Společně připravíme směr, strukturu a vizuální koncept.</p></article><article><b>03</b><h3>Tvoříme</h3><p>Proměníme návrh ve funkční web nebo digitální řešení.</p></article><article><b>04</b><h3>Ladíme a spouštíme</h3><p>Ověříme detaily, přizpůsobení zařízením a předáme hotový projekt.</p></article></div>
     </section>
 
-    <section class="wd-section wd-work" id="work">
+    <section class="wd-section wd-work" id="work" data-scene="06">
       <div class="wd-section-heading">
         <p class="wd-kicker">06 / OUR WORK</p>
         <h2>Nápady, které dostaly<br><em>digitální podobu.</em></h2>
@@ -94,7 +94,7 @@
       <div class="wd-project-feature"><div><span>PROJECT 001</span><h3>BUILDING TD88</h3><p>První projekt tvoříme sami. Od nápadu a prvního řádku kódu až po vlastní kreativní svět.</p><a class="wd-text-link" href="#contact">Sleduj vznik TD88 <b>↗</b></a></div><div class="wd-project-placeholder">PROJECT VISUAL<br><small>Ukázku projektu doplníme.</small></div></div>
     </section>
 
-    <section class="wd-contact" id="contact">
+    <section class="wd-contact" id="contact" data-scene="07">
       <p class="wd-kicker">07 / LET'S CREATE</p>
       <h2>Máš představu?<br><em>Pojďme jí dát podobu.</em></h2>
       <p>Nemusíš mít hotové zadání. Začneme rozhovorem.</p>
@@ -102,6 +102,19 @@
       <p class="wd-contact-email">Nebo přímo: <a href="mailto:info@teddydesign.xyz">info@teddydesign.xyz</a></p>
     </section>
   </main>
+  <nav class="wd-scene-nav" aria-label="Navigace mezi scénami">
+    <button type="button" class="wd-scene-arrow" data-scene-prev aria-label="Předchozí scéna">↑</button>
+    <div class="wd-scene-dots">
+      <a href="#approach" aria-label="01 Our Philosophy" aria-current="step">01</a>
+      <a href="#services" aria-label="02 What We Create">02</a>
+      <a href="#events" aria-label="03 Special Experiences">03</a>
+      <a href="#apps" aria-label="04 Beyond Websites">04</a>
+      <a href="#process" aria-label="05 How We Create">05</a>
+      <a href="#work" aria-label="06 Our Work">06</a>
+      <a href="#contact" aria-label="07 Let’s Create">07</a>
+    </div>
+    <button type="button" class="wd-scene-arrow" data-scene-next aria-label="Další scéna">↓</button>
+  </nav>
   <footer class="wd-footer">
     <a class="wd-footer-brand" href="index.html">TD88</a>
     <span>MY CREATIVE WORLD</span>
