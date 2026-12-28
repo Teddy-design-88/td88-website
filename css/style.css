@@ -838,3 +838,40 @@ body.contact-dialog-open{overflow:hidden}
 .site-footer .footer-contact-trigger:hover,.site-footer .footer-contact-trigger:focus-visible,
 .wd-footer .footer-contact-trigger:hover,.wd-footer .footer-contact-trigger:focus-visible,
 .wd-intro-footer .footer-contact-trigger:hover,.wd-intro-footer .footer-contact-trigger:focus-visible{color:#f4d0ad}
+
+
+/* TD88 HOME — restore the collaboration CTA in the global header */
+body:not(.world-page) .site-header .header-actions {
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:1rem;
+  margin-left:auto;
+}
+body:not(.world-page) .site-header .header-contact {
+  display:inline-flex;
+  align-items:center;
+  gap:.55rem;
+  padding:.72rem 1.05rem;
+  border:1px solid rgba(213,138,76,.72);
+  border-radius:999px;
+  background:linear-gradient(135deg,#d58a4c,#a9562c);
+  color:#170f0b;
+  font-size:.7rem;
+  font-weight:700;
+  white-space:nowrap;
+  transition:transform .2s ease,box-shadow .2s ease,filter .2s ease;
+}
+body:not(.world-page) .site-header .header-contact:hover,
+body:not(.world-page) .site-header .header-contact:focus-visible {
+  transform:translateY(-2px);
+  box-shadow:0 7px 25px rgba(185,104,50,.28);
+  filter:brightness(1.06);
+}
+@media(max-width:700px) {
+  body:not(.world-page) .site-header .header-actions { gap:.45rem; }
+  body:not(.world-page) .site-header .header-contact { padding:.62rem .72rem; font-size:.58rem; }
+}
+@media(max-width:390px) {
+  body:not(.world-page) .site-header .header-contact { padding:.58rem .62rem; font-size:.53rem; }
+}
