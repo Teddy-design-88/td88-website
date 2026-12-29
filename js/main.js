@@ -110,7 +110,7 @@ if (menuToggle && siteMenu) {
 })();
 
 
-/* TD88 EXPERIENCE — eight-scene gallery navigation */
+/* TD88 EXPERIENCE — reliable discrete scene navigation */
 (() => {
   const page = document.querySelector(".webdesign-experience-page");
   if (!page) return;
@@ -120,53 +120,55 @@ if (menuToggle && siteMenu) {
   const next = page.querySelector("[data-scene-next]");
   if (!scenes.length) return;
   let active = 0;
-  let wheelLocked = false;
-  let wheelTimer = 0;
+  let locked = false;
+  let unlockTimer = 0;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const popupOpen = () => Boolean(document.querySelector(".td88-contact-dialog.is-open"));
+  const paint = () => dots.forEach((dot,index) => {
+    if (index === active) dot.setAttribute("aria-current","step");
+    else dot.removeAttribute("aria-current");
+  });
   const go = (index) => {
-    const target = Math.max(0, Math.min(scenes.length - 1, index));
-    active = target;
-    scenes[target].scrollIntoView({behavior:reducedMotion.matches ? "auto" : "smooth",block:"start"});
-    update();
+    active = Math.max(0,Math.min(scenes.length - 1,index));
+    paint();
+    scenes[active].scrollIntoView({behavior:reducedMotion.matches ? "auto" : "smooth",block:"start"});
   };
-  const update = () => {
-    const marker = window.innerHeight * .48;
+  const detectActive = () => {
+    if (locked) return;
+    const marker = window.innerHeight * .5;
     let best = 0, distance = Infinity;
     scenes.forEach((scene,index) => {
       const rect = scene.getBoundingClientRect();
-      const d = Math.abs(rect.top + Math.min(rect.height,window.innerHeight) * .48 - marker);
+      const d = Math.abs(rect.top + Math.min(rect.height,window.innerHeight) * .5 - marker);
       if (d < distance) { distance = d; best = index; }
     });
     active = best;
-    dots.forEach((dot,index) => {
-      if (index === active) dot.setAttribute("aria-current","step");
-      else dot.removeAttribute("aria-current");
-    });
+    paint();
   };
-  const popupOpen = () => Boolean(document.querySelector(".td88-contact-dialog.is-open,[role='dialog'][aria-modal='true']:not([aria-hidden='true'])"));
-  prev?.addEventListener("click",() => go(active - 1));
-  next?.addEventListener("click",() => go(active + 1));
+  const step = (direction) => {
+    if (popupOpen()) return;
+    go(active + direction);
+    locked = true;
+    window.clearTimeout(unlockTimer);
+    unlockTimer = window.setTimeout(() => { locked = false; detectActive(); },900);
+  };
+  prev?.addEventListener("click",() => step(-1));
+  next?.addEventListener("click",() => step(1));
   dots.forEach((dot,index) => dot.addEventListener("click",event => { event.preventDefault(); go(index); }));
-  page.addEventListener("wheel",event => {
+  window.addEventListener("wheel",event => {
     if (popupOpen() || window.matchMedia("(max-width:700px)").matches) return;
-    if (Math.abs(event.deltaY) < Math.abs(event.deltaX) || Math.abs(event.deltaY) < 8) return;
+    if (Math.abs(event.deltaY) < Math.abs(event.deltaX) || Math.abs(event.deltaY) < 12) return;
     event.preventDefault();
-    if (wheelLocked) return;
-    wheelLocked = true;
-    go(active + (event.deltaY > 0 ? 1 : -1));
-    window.clearTimeout(wheelTimer);
-    wheelTimer = window.setTimeout(() => { wheelLocked = false; },850);
-  },{passive:false});
-  document.addEventListener("keydown",event => {
+    if (locked) return;
+    step(event.deltaY > 0 ? 1 : -1);
+  },{passive:false,capture:true});
+  window.addEventListener("keydown",event => {
     if (popupOpen() || /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || "")) return;
-    if (["ArrowDown","PageDown"].includes(event.key)) { event.preventDefault(); go(active + 1); }
-    else if (["ArrowUp","PageUp"].includes(event.key)) { event.preventDefault(); go(active - 1); }
-    else if (event.key === "Home") { event.preventDefault(); go(0); }
-    else if (event.key === "End") { event.preventDefault(); go(scenes.length - 1); }
-  });
-  let scrollFrame = 0;
-  window.addEventListener("scroll",() => {
-    if (!scrollFrame) scrollFrame = window.requestAnimationFrame(() => { update(); scrollFrame = 0; });
-  },{passive:true});
-  update();
+    if (["ArrowDown","PageDown"].includes(event.key)) { event.preventDefault(); if(!locked) step(1); }
+    else if (["ArrowUp","PageUp"].includes(event.key)) { event.preventDefault(); if(!locked) step(-1); }
+    else if (event.key === "Home") { event.preventDefault(); locked=false; go(0); }
+    else if (event.key === "End") { event.preventDefault(); locked=false; go(scenes.length-1); }
+  },true);
+  window.addEventListener("scroll",detectActive,{passive:true});
+  detectActive();
 })();
