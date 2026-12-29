@@ -487,8 +487,16 @@ body.webdesign-experience-page {
   backdrop-filter:blur(20px);
 }
 .webdesign-experience-page main { display:block; min-height:0; padding-top:76px; }
-.webdesign-experience-page .wd-section,
+.webdesign-experience-page main>.wd-section {
+  width:100%; max-width:none; min-width:0; margin:0; box-sizing:border-box;
+  text-align:left;
+}
 .webdesign-experience-page .wd-contact-panel { width:min(100%,760px); margin-inline:auto; text-align:center; }
+.webdesign-experience-page .wd-section-heading,
+.webdesign-experience-page .wd-intro-copy,
+.webdesign-experience-page .wd-events-copy,
+.webdesign-experience-page .wd-faist-copy,
+.webdesign-experience-page .wd-faist-aside { min-width:0; }
 .webdesign-experience-page .wd-project-feature { background:var(--td88-glass); border:1px solid var(--td88-glass-border); border-radius:18px; -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); }
 .webdesign-experience-page .wd-partner-note { margin-top:1.2rem; }
 .webdesign-experience-page .wd-contact { scroll-margin-top:94px; }
@@ -1079,10 +1087,15 @@ body.webdesign-experience-page {
   letter-spacing:.12em; transition:opacity .18s ease,transform .18s ease;
 }
 .webdesign-experience-page .wd-scene-dots a:hover::after,.webdesign-experience-page .wd-scene-dots a:focus-visible::after { opacity:1; transform:translate(0,-50%); }
-@media(max-width:900px) {
-  .webdesign-experience-page .wd-intro,.webdesign-experience-page .wd-events,.webdesign-experience-page .wd-faist { grid-template-columns:1fr 1fr; gap:1.5rem; }
+@media(max-width:1100px) and (min-width:701px) {
+  .webdesign-experience-page main>[data-scene] { padding-left:clamp(2rem,6vw,4.5rem); padding-right:clamp(3.5rem,8vw,6rem); }
+  .webdesign-experience-page .wd-intro,
+  .webdesign-experience-page .wd-events,
+  .webdesign-experience-page .wd-faist { grid-template-columns:minmax(0,1fr) minmax(0,.9fr); gap:clamp(1rem,2.5vw,1.8rem); }
   .webdesign-experience-page .wd-service-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .webdesign-experience-page .wd-service-card { min-height:220px; }
+  .webdesign-experience-page .wd-section-heading h2 { font-size:clamp(2.2rem,4.5vw,3.8rem); }
+  .webdesign-experience-page .wd-app-list>div { grid-template-columns:54px minmax(0,1fr) minmax(190px,.9fr); }
 }
 @media(max-height:760px) and (min-width:701px) {
   .webdesign-experience-page main>[data-scene] { padding-top:6.5rem; padding-bottom:3.5rem; }
