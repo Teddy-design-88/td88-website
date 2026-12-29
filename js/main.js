@@ -110,7 +110,7 @@ if (menuToggle && siteMenu) {
 })();
 
 
-/* TD88 EXPERIENCE — fullpage scene navigation */
+/* TD88 EXPERIENCE — eight-scene gallery navigation */
 (() => {
   const page = document.querySelector(".webdesign-experience-page");
   if (!page) return;
@@ -121,16 +121,20 @@ if (menuToggle && siteMenu) {
   if (!scenes.length) return;
   let active = 0;
   let wheelLocked = false;
+  let wheelTimer = 0;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const go = (index) => {
     const target = Math.max(0, Math.min(scenes.length - 1, index));
-    scenes[target].scrollIntoView({behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",block:"start"});
+    active = target;
+    scenes[target].scrollIntoView({behavior:reducedMotion.matches ? "auto" : "smooth",block:"start"});
+    update();
   };
   const update = () => {
     const marker = window.innerHeight * .48;
     let best = 0, distance = Infinity;
     scenes.forEach((scene,index) => {
       const rect = scene.getBoundingClientRect();
-      const d = Math.abs(rect.top - (marker - rect.height * .48));
+      const d = Math.abs(rect.top + Math.min(rect.height,window.innerHeight) * .48 - marker);
       if (d < distance) { distance = d; best = index; }
     });
     active = best;
@@ -139,16 +143,30 @@ if (menuToggle && siteMenu) {
       else dot.removeAttribute("aria-current");
     });
   };
+  const popupOpen = () => Boolean(document.querySelector(".td88-contact-dialog.is-open,[role='dialog'][aria-modal='true']:not([aria-hidden='true'])"));
   prev?.addEventListener("click",() => go(active - 1));
   next?.addEventListener("click",() => go(active + 1));
   dots.forEach((dot,index) => dot.addEventListener("click",event => { event.preventDefault(); go(index); }));
+  page.addEventListener("wheel",event => {
+    if (popupOpen() || window.matchMedia("(max-width:700px)").matches) return;
+    if (Math.abs(event.deltaY) < Math.abs(event.deltaX) || Math.abs(event.deltaY) < 8) return;
+    event.preventDefault();
+    if (wheelLocked) return;
+    wheelLocked = true;
+    go(active + (event.deltaY > 0 ? 1 : -1));
+    window.clearTimeout(wheelTimer);
+    wheelTimer = window.setTimeout(() => { wheelLocked = false; },850);
+  },{passive:false});
   document.addEventListener("keydown",event => {
-    if (document.querySelector(".td88-contact-dialog.is-open")) return;
+    if (popupOpen() || /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || "")) return;
     if (["ArrowDown","PageDown"].includes(event.key)) { event.preventDefault(); go(active + 1); }
     else if (["ArrowUp","PageUp"].includes(event.key)) { event.preventDefault(); go(active - 1); }
     else if (event.key === "Home") { event.preventDefault(); go(0); }
     else if (event.key === "End") { event.preventDefault(); go(scenes.length - 1); }
   });
-  window.addEventListener("scroll",() => { if (!wheelLocked) window.requestAnimationFrame(update); },{passive:true});
+  let scrollFrame = 0;
+  window.addEventListener("scroll",() => {
+    if (!scrollFrame) scrollFrame = window.requestAnimationFrame(() => { update(); scrollFrame = 0; });
+  },{passive:true});
   update();
 })();
