@@ -110,65 +110,97 @@ if (menuToggle && siteMenu) {
 })();
 
 
-/* TD88 EXPERIENCE — reliable discrete scene navigation */
+/* TD88 EXPERIENCE — one input, one scene */
 (() => {
   const page = document.querySelector(".webdesign-experience-page");
   if (!page) return;
+  const viewport = page.querySelector("main");
   const scenes = [...page.querySelectorAll("main > [data-scene]")];
   const dots = [...page.querySelectorAll(".wd-scene-dots a")];
   const prev = page.querySelector("[data-scene-prev]");
   const next = page.querySelector("[data-scene-next]");
-  if (!scenes.length) return;
+  if (!viewport || !scenes.length) return;
+
   let active = 0;
   let locked = false;
   let unlockTimer = 0;
+  let touchStartY = null;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const popupOpen = () => Boolean(document.querySelector(".td88-contact-dialog.is-open"));
+
   const paint = () => dots.forEach((dot,index) => {
     if (index === active) dot.setAttribute("aria-current","step");
     else dot.removeAttribute("aria-current");
   });
-  const go = (index) => {
+
+  const go = (index, immediate = false) => {
     active = Math.max(0,Math.min(scenes.length - 1,index));
     paint();
-    scenes[active].scrollIntoView({behavior:reducedMotion.matches ? "auto" : "smooth",block:"start"});
-  };
-  const detectActive = () => {
-    if (locked) return;
-    const marker = window.innerHeight * .5;
-    let best = 0, distance = Infinity;
-    scenes.forEach((scene,index) => {
-      const rect = scene.getBoundingClientRect();
-      const d = Math.abs(rect.top + Math.min(rect.height,window.innerHeight) * .5 - marker);
-      if (d < distance) { distance = d; best = index; }
+    viewport.scrollTo({
+      top: active * viewport.clientHeight,
+      behavior: immediate || reducedMotion.matches ? "auto" : "smooth"
     });
-    active = best;
-    paint();
   };
-  const step = (direction) => {
-    if (popupOpen()) return;
-    go(active + direction);
-    locked = true;
+
+  const unlock = () => {
     window.clearTimeout(unlockTimer);
-    unlockTimer = window.setTimeout(() => { locked = false; detectActive(); },900);
+    unlockTimer = window.setTimeout(() => { locked = false; }, reducedMotion.matches ? 0 : 720);
   };
+
+  const step = direction => {
+    if (popupOpen() || locked) return;
+    const target = Math.max(0,Math.min(scenes.length - 1,active + direction));
+    if (target === active) return;
+    locked = true;
+    go(target);
+    unlock();
+  };
+
   prev?.addEventListener("click",() => step(-1));
   next?.addEventListener("click",() => step(1));
-  dots.forEach((dot,index) => dot.addEventListener("click",event => { event.preventDefault(); go(index); }));
-  window.addEventListener("wheel",event => {
-    if (popupOpen() || window.matchMedia("(max-width:700px)").matches) return;
-    if (Math.abs(event.deltaY) < Math.abs(event.deltaX) || Math.abs(event.deltaY) < 12) return;
+  dots.forEach((dot,index) => dot.addEventListener("click",event => {
     event.preventDefault();
-    if (locked) return;
-    step(event.deltaY > 0 ? 1 : -1);
-  },{passive:false,capture:true});
+    if (popupOpen()) return;
+    locked = true;
+    go(index);
+    unlock();
+  }));
+
+  viewport.addEventListener("wheel",event => {
+    if (popupOpen() || Math.abs(event.deltaY) < Math.abs(event.deltaX) || Math.abs(event.deltaY) < 12) return;
+    event.preventDefault();
+    if (!locked) step(event.deltaY > 0 ? 1 : -1);
+  },{passive:false});
+
+  viewport.addEventListener("touchstart",event => {
+    if (event.touches.length === 1) touchStartY = event.touches[0].clientY;
+  },{passive:true});
+  viewport.addEventListener("touchend",event => {
+    if (touchStartY === null || popupOpen()) return;
+    const delta = touchStartY - event.changedTouches[0].clientY;
+    touchStartY = null;
+    if (Math.abs(delta) > 45) step(delta > 0 ? 1 : -1);
+  },{passive:true});
+
   window.addEventListener("keydown",event => {
     if (popupOpen() || /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || "")) return;
-    if (["ArrowDown","PageDown"].includes(event.key)) { event.preventDefault(); if(!locked) step(1); }
-    else if (["ArrowUp","PageUp"].includes(event.key)) { event.preventDefault(); if(!locked) step(-1); }
-    else if (event.key === "Home") { event.preventDefault(); locked=false; go(0); }
-    else if (event.key === "End") { event.preventDefault(); locked=false; go(scenes.length-1); }
+    if (["ArrowDown","PageDown"].includes(event.key)) { event.preventDefault(); step(1); }
+    else if (["ArrowUp","PageUp"].includes(event.key)) { event.preventDefault(); step(-1); }
+    else if (event.key === "Home") { event.preventDefault(); locked=true; go(0); unlock(); }
+    else if (event.key === "End") { event.preventDefault(); locked=true; go(scenes.length-1); unlock(); }
   },true);
-  window.addEventListener("scroll",detectActive,{passive:true});
-  detectActive();
+
+  let scrollFrame = 0;
+  viewport.addEventListener("scroll",() => {
+    if (scrollFrame) cancelAnimationFrame(scrollFrame);
+    scrollFrame = requestAnimationFrame(() => {
+      const index = Math.round(viewport.scrollTop / Math.max(1,viewport.clientHeight));
+      if (!locked && index !== active) { active = Math.max(0,Math.min(scenes.length-1,index)); paint(); }
+      scrollFrame = 0;
+    });
+  },{passive:true});
+
+  window.addEventListener("resize",() => go(active,true));
+  paint();
+  go(0,true);
 })();
